@@ -8,17 +8,24 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;900&family=Oswald:wght@600&display=swap" rel="stylesheet">
   <style>
-    /* CSS Variables for Themes & Font Sizes */
+    /* CSS Variables for Themes & Dynamic Font Sizing */
     :root {
-      --font-base: 16px;
-      --font-scale: 1;
       --transition-speed: 0.25s;
     }
 
-    /* Font Size Presets */
-    html.font-medium { --font-base: 16px; }
-    html.font-large { --font-base: 18px; }
-    html.font-xlarge { --font-base: 21px; }
+    /* Font Size Presets on Root (rem scales everywhere) */
+    html.font-medium {
+      font-size: 16px;
+      --font-scale-desc: "中 (預設 16px)";
+    }
+    html.font-large {
+      font-size: 19.5px;
+      --font-scale-desc: "大 (19.5px)";
+    }
+    html.font-xlarge {
+      font-size: 23px;
+      --font-scale-desc: "特大 (23px)";
+    }
 
     /* Theme: Light (淺色) */
     html.theme-light {
@@ -28,10 +35,10 @@
       --bg-header: #ffffff;
       --bg-nav: #f8fafc;
       --bg-hover: #e2e8f0;
-      --border-color: #e2e8f0;
-      --border-focus: #3b82f6;
+      --border-color: #cbd5e1;
+      --border-focus: #2563eb;
       --text-main: #0f172a;
-      --text-muted: #64748b;
+      --text-muted: #475569;
       --primary: #2563eb;
       --primary-dark: #1d4ed8;
       --primary-light: #dbeafe;
@@ -42,10 +49,12 @@
       --badge-blue-text: #1e40af;
       --badge-amber: #fef3c7;
       --badge-amber-text: #92400e;
-      --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-      --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
-      --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+      --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.08);
+      --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.12), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+      --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.12), 0 4px 6px -4px rgb(0 0 0 / 0.1);
       --hero-grad: linear-gradient(135deg, #1e3a8a 0%, #2563eb 50%, #0284c7 100%);
+      --slide-bg: #ffffff;
+      --slide-border: #cbd5e1;
     }
 
     /* Theme: Dark (深色) */
@@ -74,6 +83,8 @@
       --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.5);
       --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.6);
       --hero-grad: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0369a1 100%);
+      --slide-bg: #151f32;
+      --slide-border: #334155;
     }
 
     /* Theme: Ocean Blue (藍色) */
@@ -102,6 +113,8 @@
       --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.4);
       --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.5);
       --hero-grad: linear-gradient(135deg, #075985 0%, #0284c7 50%, #0369a1 100%);
+      --slide-bg: #152841;
+      --slide-border: #244670;
     }
 
     /* Theme: Forest Green (綠色) */
@@ -130,6 +143,8 @@
       --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.4);
       --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.5);
       --hero-grad: linear-gradient(135deg, #064e3b 0%, #059669 50%, #0d9488 100%);
+      --slide-bg: #113328;
+      --slide-border: #235f4b;
     }
 
     * {
@@ -140,7 +155,7 @@
 
     body {
       font-family: 'Noto Sans TC', system-ui, -apple-system, sans-serif;
-      font-size: var(--font-base);
+      font-size: 1rem;
       background-color: var(--bg-body);
       color: var(--text-main);
       line-height: 1.6;
@@ -160,7 +175,7 @@
     }
 
     .top-control-inner {
-      max-width: 1380px;
+      max-width: 1400px;
       margin: 0 auto;
       padding: 0.6rem 1.25rem;
       display: flex;
@@ -188,6 +203,7 @@
       border-radius: 8px;
       letter-spacing: 0.05em;
       box-shadow: var(--shadow-sm);
+      white-space: nowrap;
     }
 
     .brand-text {
@@ -199,7 +215,7 @@
     }
 
     .brand-text small {
-      font-size: 0.75rem;
+      font-size: 0.78rem;
       font-weight: 500;
       color: var(--text-muted);
     }
@@ -212,8 +228,8 @@
     }
 
     .control-label {
-      font-size: 0.85rem;
-      font-weight: 600;
+      font-size: 0.88rem;
+      font-weight: 700;
       color: var(--text-muted);
       margin-right: 0.15rem;
     }
@@ -231,9 +247,9 @@
       border: none;
       background: transparent;
       color: var(--text-muted);
-      font-size: 0.82rem;
-      font-weight: 600;
-      padding: 0.3rem 0.75rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 0.35rem 0.8rem;
       border-radius: 9999px;
       cursor: pointer;
       transition: all 0.2s ease;
@@ -256,7 +272,7 @@
       padding: 0.4rem 0.85rem;
       border-radius: 9999px;
       border: 1px solid var(--border-color);
-      font-size: 0.82rem;
+      font-size: 0.85rem;
       font-weight: 700;
       cursor: pointer;
       transition: all 0.2s;
@@ -274,7 +290,7 @@
       border-color: transparent;
     }
 
-    /* Tab Switcher Bar */
+    /* Tab Switcher Bar (4 characters or fewer) */
     .tab-bar-container {
       background: var(--bg-nav);
       border-bottom: 1px solid var(--border-color);
@@ -283,21 +299,21 @@
     }
 
     .tab-bar-inner {
-      max-width: 1380px;
+      max-width: 1400px;
       margin: 0 auto;
       display: flex;
-      padding: 0 1rem;
-      gap: 0.25rem;
+      padding: 0 0.75rem;
+      gap: 0.2rem;
       white-space: nowrap;
     }
 
     .tab-item {
       display: inline-flex;
       align-items: center;
-      gap: 0.45rem;
-      padding: 0.85rem 1.1rem;
+      justify-content: center;
+      padding: 0.75rem 0.95rem;
       font-size: 0.95rem;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--text-muted);
       border-bottom: 3px solid transparent;
       cursor: pointer;
@@ -306,6 +322,7 @@
       border-top: none;
       border-left: none;
       border-right: none;
+      letter-spacing: 0.03em;
     }
 
     .tab-item:hover {
@@ -321,7 +338,7 @@
 
     /* Main Container */
     .main-wrapper {
-      max-width: 1380px;
+      max-width: 1400px;
       margin: 1.5rem auto 4rem auto;
       padding: 0 1.25rem;
     }
@@ -331,7 +348,7 @@
       background: var(--hero-grad);
       color: #ffffff;
       border-radius: 20px;
-      padding: 2.75rem 2rem;
+      padding: 2.5rem 2rem;
       margin-bottom: 2rem;
       box-shadow: var(--shadow-lg);
       position: relative;
@@ -351,20 +368,20 @@
     }
 
     .hero-pretitle {
-      font-size: 1rem;
-      font-weight: 600;
+      font-size: 0.95rem;
+      font-weight: 700;
       letter-spacing: 0.15em;
       text-transform: uppercase;
       opacity: 0.9;
       margin-bottom: 0.5rem;
       display: inline-block;
-      background: rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.2);
       padding: 0.25rem 0.75rem;
       border-radius: 6px;
     }
 
     .hero-title {
-      font-size: 2.2rem;
+      font-size: 2.1rem;
       font-weight: 900;
       line-height: 1.3;
       margin-bottom: 1rem;
@@ -372,9 +389,9 @@
     }
 
     .hero-desc {
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       opacity: 0.95;
-      max-width: 850px;
+      max-width: 880px;
       line-height: 1.7;
       margin-bottom: 1.5rem;
     }
@@ -431,6 +448,8 @@
       margin-bottom: 1.25rem;
       border-bottom: 1px solid var(--border-color);
       padding-bottom: 0.9rem;
+      gap: 1rem;
+      flex-wrap: wrap;
     }
 
     .card-title {
@@ -472,20 +491,20 @@
       position: absolute;
       top: 0;
       left: 0;
-      width: 4px;
+      width: 5px;
       height: 100%;
       background: var(--primary);
     }
 
     .kpi-label {
       font-size: 0.88rem;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--text-muted);
       margin-bottom: 0.35rem;
     }
 
     .kpi-value {
-      font-size: 1.9rem;
+      font-size: 1.85rem;
       font-weight: 900;
       color: var(--text-main);
       font-family: 'Oswald', sans-serif;
@@ -493,7 +512,7 @@
     }
 
     .kpi-sub {
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       color: var(--text-muted);
       margin-top: 0.25rem;
     }
@@ -526,7 +545,7 @@
       padding: 0.35rem 0.85rem;
       border-radius: 9999px;
       font-size: 0.85rem;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
       transition: all 0.2s;
     }
@@ -549,12 +568,12 @@
 
     .search-input {
       width: 100%;
-      padding: 0.45rem 0.9rem 0.45rem 2.2rem;
+      padding: 0.5rem 0.9rem 0.5rem 2.2rem;
       border-radius: 8px;
       border: 1px solid var(--border-color);
       background: var(--bg-card);
       color: var(--text-main);
-      font-size: 0.9rem;
+      font-size: 0.95rem;
       outline: none;
       transition: border-color 0.2s;
     }
@@ -592,7 +611,7 @@
       background: var(--bg-card-subtle);
       color: var(--text-main);
       font-weight: 700;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       padding: 0.85rem 1rem;
       border-bottom: 2px solid var(--border-color);
       white-space: nowrap;
@@ -617,7 +636,7 @@
       display: inline-block;
       padding: 0.25rem 0.65rem;
       border-radius: 6px;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       font-weight: 700;
       letter-spacing: 0.02em;
     }
@@ -728,7 +747,7 @@
     .gallery-overlay {
       position: absolute;
       inset: 0;
-      background: rgba(0, 0, 0, 0.4);
+      background: rgba(0, 0, 0, 0.45);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -749,7 +768,7 @@
     }
 
     .gallery-title {
-      font-size: 0.98rem;
+      font-size: 1rem;
       font-weight: 700;
       margin-bottom: 0.25rem;
     }
@@ -881,7 +900,7 @@
     }
 
     .auth-desc {
-      font-size: 0.92rem;
+      font-size: 0.95rem;
       color: var(--text-muted);
       margin-bottom: 1.5rem;
       line-height: 1.6;
@@ -895,7 +914,7 @@
     .auth-input {
       width: 100%;
       padding: 0.8rem 1rem;
-      font-size: 1.2rem;
+      font-size: 1.3rem;
       letter-spacing: 0.3em;
       text-align: center;
       border-radius: 10px;
@@ -914,7 +933,7 @@
     .auth-btn {
       width: 100%;
       padding: 0.85rem;
-      font-size: 1rem;
+      font-size: 1.05rem;
       font-weight: 700;
       border-radius: 10px;
       border: none;
@@ -932,7 +951,7 @@
 
     .auth-hint {
       margin-top: 1rem;
-      font-size: 0.82rem;
+      font-size: 0.85rem;
       color: var(--text-muted);
       cursor: pointer;
       text-decoration: underline;
@@ -940,8 +959,8 @@
 
     .auth-error {
       color: #ef4444;
-      font-size: 0.85rem;
-      font-weight: 600;
+      font-size: 0.88rem;
+      font-weight: 700;
       margin-top: 0.75rem;
       display: none;
     }
@@ -953,8 +972,8 @@
       gap: 0.45rem;
       padding: 0.55rem 1.1rem;
       border-radius: 8px;
-      font-weight: 600;
-      font-size: 0.9rem;
+      font-weight: 700;
+      font-size: 0.92rem;
       cursor: pointer;
       text-decoration: none;
       transition: all 0.2s;
@@ -1020,7 +1039,7 @@
     }
 
     .team-info h4 {
-      font-size: 1.1rem;
+      font-size: 1.15rem;
       font-weight: 700;
       color: var(--text-main);
       margin-bottom: 0.2rem;
@@ -1028,8 +1047,8 @@
 
     .team-info .role-badge {
       display: inline-block;
-      font-size: 0.8rem;
-      font-weight: 600;
+      font-size: 0.82rem;
+      font-weight: 700;
       color: var(--primary);
       background: var(--bg-card-subtle);
       padding: 0.15rem 0.5rem;
@@ -1038,8 +1057,222 @@
     }
 
     .team-info p {
-      font-size: 0.82rem;
+      font-size: 0.85rem;
       color: var(--text-muted);
+    }
+
+    /* ======================================================== */
+    /* NEW: Presentation Slides Viewer Styles (15 Slides)       */
+    /* ======================================================== */
+    .presentation-container {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 1.5rem;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 2rem;
+    }
+
+    .presentation-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border-color);
+      margin-bottom: 1.25rem;
+    }
+
+    .presentation-title-box h2 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .presentation-title-box p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .presentation-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .slide-indicator {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--bg-card-subtle);
+      padding: 0.35rem 0.9rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      letter-spacing: 0.05em;
+    }
+
+    /* The 16:9 Presentation Stage */
+    .slide-viewport {
+      background: var(--slide-bg);
+      border: 2px solid var(--slide-border);
+      border-radius: 16px;
+      min-height: 540px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all 0.3s ease;
+    }
+
+    .slide-viewport.fullscreen-mode {
+      position: fixed;
+      inset: 0;
+      z-index: 3000;
+      border-radius: 0;
+      border: none;
+      min-height: 100vh;
+      max-height: 100vh;
+      overflow-y: auto;
+      padding: 2.5rem;
+    }
+
+    .slide-page {
+      display: none;
+      padding: 2.5rem;
+      height: 100%;
+      animation: slideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .slide-page.active {
+      display: block;
+    }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: scale(0.98); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .slide-top-tag {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.25rem;
+      border-bottom: 2px solid var(--border-color);
+      padding-bottom: 0.75rem;
+    }
+
+    .slide-header-title {
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .slide-category-badge {
+      font-size: 0.85rem;
+      font-weight: 800;
+      padding: 0.25rem 0.75rem;
+      border-radius: 6px;
+      background: var(--bg-card-subtle);
+      color: var(--text-muted);
+      border: 1px solid var(--border-color);
+    }
+
+    .slide-body-content {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: var(--text-main);
+    }
+
+    .slide-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1.25rem;
+    }
+
+    .slide-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+      margin-top: 1.25rem;
+    }
+
+    .slide-card-box {
+      background: var(--bg-card-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1.25rem;
+    }
+
+    .slide-card-box h4 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+      color: var(--text-main);
+    }
+
+    .slide-card-box p, .slide-card-box ul {
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: var(--text-main);
+    }
+
+    .slide-footer-bar {
+      margin-top: 2rem;
+      padding-top: 0.9rem;
+      border-top: 1px dashed var(--border-color);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Thumbnail Navigator Carousel */
+    .slide-thumbnails-bar {
+      display: flex;
+      gap: 0.5rem;
+      overflow-x: auto;
+      padding: 1rem 0.25rem 0.25rem 0.25rem;
+      scrollbar-width: thin;
+    }
+
+    .thumb-btn {
+      flex: 0 0 auto;
+      width: 72px;
+      height: 48px;
+      background: var(--bg-card-subtle);
+      border: 2px solid var(--border-color);
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      transition: all 0.2s;
+    }
+
+    .thumb-btn:hover {
+      border-color: var(--primary);
+      color: var(--text-main);
+    }
+
+    .thumb-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: var(--shadow-sm);
     }
 
     /* Responsive */
@@ -1049,6 +1282,8 @@
       .top-control-inner { flex-direction: column; align-items: stretch; }
       .controls-group { justify-content: space-between; }
       .card { padding: 1.2rem; }
+      .slide-page { padding: 1.25rem; }
+      .slide-header-title { font-size: 1.25rem; }
     }
   </style>
 </head>
@@ -1061,12 +1296,12 @@
         <span class="school-badge">投中體育</span>
         <div class="brand-text">
           <span>南投國中體育班評鑑成果網</span>
-          <small>115學年度實地訪視評鑑專區 ｜ 楊國煌教授、宋茂松校長、邱東貴教授 蒞校指導</small>
+          <small>115學年度實地訪視評鑑 ｜ 楊國煌教授、宋茂松校長、邱東貴教授 蒞校指導</small>
         </div>
       </div>
 
       <div class="controls-group">
-        <!-- Font Size Selector -->
+        <!-- Font Size Selector (中、大、特大) -->
         <span class="control-label">字型</span>
         <div class="pill-selector" id="fontSelector">
           <button class="pill-btn active" data-size="font-medium">中</button>
@@ -1074,7 +1309,7 @@
           <button class="pill-btn" data-size="font-xlarge">特大</button>
         </div>
 
-        <!-- Theme Selector -->
+        <!-- Theme Selector (淺、深、藍、綠) -->
         <span class="control-label" style="margin-left: 0.4rem;">布景</span>
         <div class="pill-selector" id="themeSelector">
           <button class="pill-btn active" data-theme="theme-light">淺</button>
@@ -1083,7 +1318,7 @@
           <button class="pill-btn" data-theme="theme-green">綠</button>
         </div>
 
-        <!-- Security Lock / Password Status -->
+        <!-- Security Lock / Password Status (049) -->
         <button class="auth-badge-btn unlocked" id="authStatusBtn" title="點擊設定或變更訪問權限">
           <span id="authLockIcon">🔓</span>
           <span id="authLockText">已驗證 (049)</span>
@@ -1091,19 +1326,20 @@
       </div>
     </div>
 
-    <!-- Navigation Tabs -->
+    <!-- Navigation Tabs: Each Label is 4 characters or fewer! -->
     <nav class="tab-bar-container">
       <div class="tab-bar-inner" id="tabContainer">
-        <button class="tab-item active" data-tab="tab-home">🏠 評鑑首頁</button>
-        <button class="tab-item" data-tab="tab-team">👥 組織與教練陣容</button>
-        <button class="tab-item" data-tab="tab-improvements">📋 評鑑建議改善成果</button>
-        <button class="tab-item" data-tab="tab-finance">💰 經費收支與自籌</button>
-        <button class="tab-item" data-tab="tab-curriculum">📚 課程架構與節數</button>
-        <button class="tab-item" data-tab="tab-leave">🏃 學生公假出賽查詢</button>
-        <button class="tab-item" data-tab="tab-safety">🛡️ 運動安全防護計畫</button>
-        <button class="tab-item" data-tab="tab-contract">📑 教練聘僱契約</button>
-        <button class="tab-item" data-tab="tab-training">🎯 訓練績效與輔導</button>
-        <button class="tab-item" data-tab="tab-downloads">📥 報告與檔案下載</button>
+        <button class="tab-item active" data-tab="tab-home">評鑑首頁</button>
+        <button class="tab-item" data-tab="tab-presentation" style="color: var(--primary); font-weight: 900;">線上簡報</button>
+        <button class="tab-item" data-tab="tab-team">行政師資</button>
+        <button class="tab-item" data-tab="tab-improvements">改善成果</button>
+        <button class="tab-item" data-tab="tab-finance">經費收支</button>
+        <button class="tab-item" data-tab="tab-curriculum">課程節數</button>
+        <button class="tab-item" data-tab="tab-leave">公假查詢</button>
+        <button class="tab-item" data-tab="tab-safety">安全防護</button>
+        <button class="tab-item" data-tab="tab-contract">教練聘約</button>
+        <button class="tab-item" data-tab="tab-training">績效輔導</button>
+        <button class="tab-item" data-tab="tab-downloads">檔案下載</button>
       </div>
     </nav>
   </header>
@@ -1117,7 +1353,7 @@
         <div class="hero-pretitle">NANTOU JUNIOR HIGH SCHOOL PHYSICAL EDUCATION CLASS</div>
         <h1 class="hero-title">熱烈歡迎 評鑑委員與長官 蒞校訪視指導</h1>
         <p class="hero-desc">
-          竭誠歡迎 <strong>楊國煌 教授、宋茂松 校長、邱東貴 教授</strong>，以及 <strong>南投縣政府教育處體健科 長官</strong> 蒞校考評指導！本校體育班全力落實「品格第一、術科精湛、學業兼顧、安全第一」之教育目標，針對 114 學年度線上評鑑各項建議，均已積極推動健全制度、完善簽核與專案改善。
+          竭誠歡迎 <strong>楊國煌 教授、宋茂松 校長、邱東貴 教授</strong>，以及 <strong>南投縣政府教育處體健科 長官</strong> 蒞校考評指導！本校體育班全力落實「品格第一、術科精湛、學業兼顧、安全第一」之教育目標，針對 114 學年度線上評鑑各項建議，均已積極健全制度、完善簽核與專案改善。
         </p>
         <div class="hero-badges">
           <span class="hero-pill">受評單位：南投縣立南投國民中學</span>
@@ -1151,38 +1387,38 @@
         </div>
       </div>
 
-      <!-- Quick Highlights Grid -->
+      <!-- Fast Actions -->
       <div class="card">
         <div class="card-header-row">
           <div>
-            <h2 class="card-title">📌 114學年度評鑑改善重點聚焦</h2>
-            <p class="card-subtitle">本校體育發展委員會議決議推動之三大核心面向改善</p>
+            <h2 class="card-title">📌 快速進入評鑑核心板塊</h2>
+            <p class="card-subtitle">點擊即可切換至線上簡報或各項指標佐證系統</p>
           </div>
-          <button class="btn btn-primary" onclick="switchTab('tab-improvements')">檢視完整改善項目</button>
+          <button class="btn btn-primary" onclick="switchTab('tab-presentation')">🖥️ 開啟線上整合簡報</button>
         </div>
 
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.25rem;">
-          <div style="background: var(--bg-card-subtle); padding: 1.25rem; border-radius: 12px; border-left: 4px solid #2563eb;">
-            <h3 style="font-size: 1.1rem; margin-bottom: 0.5rem;">一、設班現況制度健全</h3>
-            <p style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.6;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem;">
+          <div style="background: var(--bg-card-subtle); padding: 1.25rem; border-radius: 12px; border-left: 4px solid #2563eb; cursor: pointer;" onclick="switchTab('tab-improvements')">
+            <h3 style="font-size: 1.15rem; margin-bottom: 0.5rem;">一、設班現況改善成果</h3>
+            <p style="font-size: 0.95rem; color: var(--text-muted); line-height: 1.6;">
               • 依體育班辦法第8條建立校內自評小組機制。<br>
               • 完備沈育輝縣聘巡迴教練聘約，兼任教練健全建檔。<br>
               • 運動安全防護計畫重行簽辦，完成三級主管蓋章核准。
             </p>
           </div>
 
-          <div style="background: var(--bg-card-subtle); padding: 1.25rem; border-radius: 12px; border-left: 4px solid #10b981;">
-            <h3 style="font-size: 1.1rem; margin-bottom: 0.5rem;">二、運作情形透明規範</h3>
-            <p style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.6;">
+          <div style="background: var(--bg-card-subtle); padding: 1.25rem; border-radius: 12px; border-left: 4px solid #10b981; cursor: pointer;" onclick="switchTab('tab-finance')">
+            <h3 style="font-size: 1.15rem; margin-bottom: 0.5rem;">二、運作情形透明規範</h3>
+            <p style="font-size: 0.95rem; color: var(--text-muted); line-height: 1.6;">
               • 經費統計表格式透明重整，自籌經費高達55.9%。<br>
               • 112～114課程架構各年級維持35節，扎根多元輔導。<br>
               • 公假表落實留痕，課業與生活輔導分類建冊。
             </p>
           </div>
 
-          <div style="background: var(--bg-card-subtle); padding: 1.25rem; border-radius: 12px; border-left: 4px solid #f59e0b;">
-            <h3 style="font-size: 1.1rem; margin-bottom: 0.5rem;">三、訓練績效精準追蹤</h3>
-            <p style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.6;">
+          <div style="background: var(--bg-card-subtle); padding: 1.25rem; border-radius: 12px; border-left: 4px solid #f59e0b; cursor: pointer;" onclick="switchTab('tab-training')">
+            <h3 style="font-size: 1.15rem; margin-bottom: 0.5rem;">三、訓練績效精準追蹤</h3>
+            <p style="font-size: 0.95rem; color: var(--text-muted); line-height: 1.6;">
               • 專任運動教練補齊8、9年級選手完整檔案。<br>
               • 制定各單項專項體能前測與後測評估機制。<br>
               • 定期掌握身心恢復與訓練週期，健全培育路徑。
@@ -1192,7 +1428,551 @@
       </div>
     </section>
 
-    <!-- TAB 2: 組織與教練陣容 -->
+    <!-- TAB 2: 線上簡報 (約15頁整合簡報系統) -->
+    <section class="content-panel" id="tab-presentation">
+      <div class="presentation-container">
+        <div class="presentation-header">
+          <div class="presentation-title-box">
+            <h2>🖥️ 南投國中體育班訪視評鑑 官方線上簡報系統</h2>
+            <p>整合設班現況、師資陣容、改善成果、經費自籌、課程節數、公假統計與訓練績效（共 15 頁）</p>
+          </div>
+
+          <div class="presentation-controls">
+            <button class="btn btn-outline" id="prevSlideBtn" onclick="changeSlide(-1)">◀ 上一頁</button>
+            <span class="slide-indicator" id="slideIndicator">投影片 1 / 15</span>
+            <button class="btn btn-primary" id="nextSlideBtn" onclick="changeSlide(1)">下一頁 ▶</button>
+            <button class="btn btn-outline" id="fullscreenSlideBtn" onclick="toggleFullscreenSlide()">⛶ 全螢幕</button>
+          </div>
+        </div>
+
+        <!-- Slide Stage -->
+        <div class="slide-viewport" id="slideViewport">
+          
+          <!-- Slide 1: 封面與熱烈歡迎 -->
+          <div class="slide-page active" data-slide="1">
+            <div class="slide-top-tag">
+              <span class="slide-header-title">南投縣立南投國民中學 體育班訪視評鑑簡報</span>
+              <span class="slide-category-badge">封面頁 ｜ 01 / 15</span>
+            </div>
+            <div class="slide-body-content" style="text-align: center; padding: 2.5rem 1rem;">
+              <div style="font-size: 1.1rem; color: var(--primary); font-weight: 800; letter-spacing: 0.1em; margin-bottom: 0.5rem;">115 學年度體育班實地訪視評鑑</div>
+              <h1 style="font-size: 2.5rem; font-weight: 900; line-height: 1.3; margin-bottom: 1.5rem; color: var(--text-main);">
+                深耕基層・五育並重・追求卓越・安心成長
+              </h1>
+              <div style="background: var(--bg-card-subtle); display: inline-block; padding: 1.25rem 2.5rem; border-radius: 16px; border: 1px solid var(--border-color); margin-bottom: 2rem;">
+                <p style="font-size: 1.25rem; font-weight: 800; color: #dc2626; margin-bottom: 0.5rem;">熱烈歡迎 評鑑委員與長官 蒞校指導</p>
+                <p style="font-size: 1.15rem; font-weight: 700;">楊國煌 教授 ｜ 宋茂松 校長 ｜ 邱東貴 教授</p>
+                <p style="font-size: 1rem; color: var(--text-muted); margin-top: 0.35rem;">南投縣政府教育處體育保健科 長官</p>
+              </div>
+              <div style="font-size: 0.95rem; color: var(--text-muted);">受評學校：南投縣立南投國民中學 ｜ 簡報日期：115 年 11 月 26 日</div>
+            </div>
+            <div class="slide-footer-bar">
+              <span>受評單位：南投縣立南投國民中學</span>
+              <span>115學年度體育班訪視評鑑</span>
+            </div>
+          </div>
+
+          <!-- Slide 2: 體育班設班理念與發展願景 -->
+          <div class="slide-page" data-slide="2">
+            <div class="slide-top-tag">
+              <span class="slide-header-title">體育班設班理念與核心培育目標</span>
+              <span class="slide-category-badge">設班現況 ｜ 02 / 15</span>
+            </div>
+            <div class="slide-body-content">
+              <div class="slide-grid-3">
+                <div class="slide-card-box" style="border-top: 4px solid #2563eb;">
+                  <h4>🏓 桌球代表隊</h4>
+                  <p><strong>培育目標：</strong>專注技術精準度、戰術靈活性與抗壓心理素質，銜接國高中升學進路，積極爭取全中運與青少年國手席次。</p>
+                </div>
+                <div class="slide-card-box" style="border-top: 4px solid #10b981;">
+                  <h4>🏸 羽球代表隊</h4>
+                  <p><strong>培育目標：</strong>強化專項敏捷步伐、雙打輪轉戰術與運動防護體系，由專任運動教練全面接軌國家級競賽培育機制。</p>
+                </div>
+                <div class="slide-card-box" style="border-top: 4px solid #f59e0b;">
+                  <h4>🏃 田徑代表隊</h4>
+                  <p><strong>培育目標：</strong>奠定全身基礎體能素養、速度爆發力與專項耐力，培育基層運動人才，展現田徑競賽堅韌精神。</p>
+                </div>
+              </div>
+              <div style="background: var(--bg-card-subtle); padding: 1.25rem; border-radius: 12px; margin-top: 1.5rem; border-left: 4px solid var(--primary);">
+                <strong>核心辦學宗旨：</strong>堅持「學科不落後、術科求精進、品德放第一、安全零意外」，讓每位體育班學生在身心健康、課業穩定、運動專長三者之間取得均衡發展。
+              </div>
+            </div>
+            <div class="slide-footer-bar">
+              <span>體育班特色發展：桌球、羽球、田徑三大核心專項</span>
+              <span>第 2 / 15 頁</span>
+            </div>
+          </div>
+
+          <!-- Slide 3: 行政支援與專責導師群 -->
+          <div class="slide-page" data-slide="3">
+            <div class="slide-top-tag">
+              <span class="slide-header-title">行政支援系統與班級導師陣容</span>
+              <span class="slide-category-badge">師資團隊 ｜ 03 / 15</span>
+            </div>
+            <div class="slide-body-content">
+              <div class="slide-grid-2">
+                <div class="slide-card-box">
+                  <h4>🏛️ 行政主管支援體系</h4>
+                  <ul style="margin-left: 1.25rem;">
+                    <li><strong>校長 劉松彥：</strong>綜理校務，積極爭取民代經費、家長會後援與運動部資源，建立友善體育環境。</li>
+                    <li><strong>學務主任 董勳遠：</strong>統籌學務處資源，掌理生活常規考核、安全防護通報與品格實踐。</li>
+                    <li><strong>體育組長 謝明洲：</strong>主責體育班專案營運、經費核銷、出賽登記、安全計畫核簽與評鑑列管。</li>
+                  </ul>
+                </div>
+                <div class="slide-card-box">
+                  <h4>👨‍🏫 各年級專責導師群</h4>
+                  <ul style="margin-left: 1.25rem;">
+                    <li><strong>體一導師 邱小萍：</strong>七年級新生生活常規建立、學習習慣適應與個別輔導。</li>
+                    <li><strong>體二導師 許招玉：</strong>八年級身心成長陪伴、生活紀錄歸檔與課業補強平衡。</li>
+                    <li><strong>體三導師 李維嘉（兼田徑教練）：</strong>九年級升學進路輔導、生涯規劃與專項訓練整合。</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="slide-footer-bar">
+              <span>跨處室行政支援與專責導師生活輔導雙軌並進</span>
+              <span>第 3 / 15 頁</span>
+            </div>
+          </div>
+
+          <!-- Slide 4: 堅強專業運動教練陣容 -->
+          <div class="slide-page" data-slide="4">
+            <div class="slide-top-tag">
+              <span class="slide-header-title">專業運動教練團與專項師資</span>
+              <span class="slide-category-badge">教練陣容 ｜ 04 / 15</span>
+            </div>
+            <div class="slide-body-content">
+              <div class="slide-grid-3">
+                <div class="slide-card-box">
+                  <h4>🏓 陳柏宏 教練</h4>
+                  <span class="badge badge-primary">桌球專任運動教練</span>
+                  <p style="margin-top: 0.5rem;">主責桌球隊專項術科教學、參賽指導、全中運及國手選拔賽培訓計畫擬定。</p>
+                </div>
+                <div class="slide-card-box">
+                  <h4>🏸 羅貫中 教練</h4>
+                  <span class="badge badge-success">羽球專任運動教練</span>
+                  <p style="margin-top: 0.5rem;">主責羽球隊技術深耕、專項體能監控、選手完整歷程建檔與戰術指導。</p>
+                </div>
+                <div class="slide-card-box">
+                  <h4>🏸 陳建志 / 江秉樺</h4>
+                  <span class="badge badge-primary">羽球專業教練</span>
+                  <p style="margin-top: 0.5rem;">協助雙打輪轉戰術、專項分組深耕、模擬實戰對抗與賽會場邊調度。</p>
+                </div>
+              </div>
+              <div class="slide-card-box" style="margin-top: 1.25rem;">
+                <h4>🏹 沈育輝 教練 ｜ 南投縣政府聘任（一級）巡迴運動教練</h4>
+                <p>由縣府派任、本校管考管理，訂有正式三方聘僱契約，每月指導 44 小時（鐘點費 757 元），經不適任查詢合格，全力支援基層專項訓練。</p>
+              </div>
+            </div>
+            <div class="slide-footer-bar">
+              <span>國家級專任教練與兼任教練協同指導，陣容堅實</span>
+              <span>第 4 / 15 頁</span>
+            </div>
+          </div>
+
+          <!-- Slide 5: 114學年度評鑑改善總覽 -->
+          <div class="slide-page" data-slide="5">
+            <div class="slide-top-tag">
+              <span class="slide-header-title">114學年度評鑑委員意見改善成效總覽</span>
+              <span class="slide-category-badge">改善總覽 ｜ 05 / 15</span>
+            </div>
+            <div class="slide-body-content">
+              <div class="slide-grid-3">
+                <div class="slide-card-box" style="border-left: 4px solid #2563eb;">
+                  <h4>一、設班現況改善</h4>
+                  <p>1. 提請體發會授權自評機制（依第8條）。<br>
+                  2. 沈育輝教練契約正式上傳，兼任聘書列管。<br>
+                  3. 運動安全防護計畫完成三級主管核章。</p>
+                </div>
+                <div class="slide-card-box" style="border-left: 4px solid #10b981;">
+                  <h4>二、運作情形改善</h4>
+                  <p>1. 經費收支統計清晰分列，自籌達55.9%。<br>
+                  2. 112-114各年級維持35節，扎根校本課程。<br>
+                  3. 出賽公假表落實留痕，生活與升學分冊。</p>
+                </div>
+                <div class="slide-card-box" style="border-left: 4px solid #f59e0b;">
+                  <h4>三、訓練績效改善</h4>
+                  <p>1. 專任教練補齊羽球8、9年級選手檔案。<br>
+                  2. 全面落實羽球、田徑、桌球專項體能檢測。<br>
+                  3. 建立常態化前後測追蹤與訓練調控。</p>
+                </div>
+              </div>
+              <div style="margin-top: 1.25rem; font-size: 0.95rem; color: var(--text-muted); text-align: center;">
+                本校針對評鑑委員 7 大改善建議均已擬定對策並徹底落實，全數列管執行完竣。
+              </div>
+            </div>
+            <div class="slide-footer-bar">
+              <span>以誠懇態度面對評鑑指標，建立制度化改善成效</span>
+              <span>第 5 / 15 頁</span>
+            </div>
+          </div>
+
+          <!-- Slide 6: 設班現況改善：校內自我評鑑 -->
+          <div class="slide-page" data-slide="6">
+            <div class="slide-top-tag">
+              <span class="slide-header-title">改善對策：落實體育班校內自我評鑑機制</span>
+              <span class="slide-category-badge">設班現況 ｜ 06 / 15</span>
+            </div>
+            <div class="slide-body-content">
+              <div class="slide-card-box" style="background: var(--bg-card-subtle); margin-bottom: 1.25rem;">
+                <p><strong>【委員建議】：</strong>未依「高級中等以下學校體育班設立辦法」第 8 條運作，辦理體育班校內自我評鑑。</p>
+              </div>
+              <div class="slide-grid-2">
+                <div class="slide-card-box">
+                  <h4>🎯 具體落實因應措施</h4>
+                  <ul style="margin-left: 1.25rem;">
+                    <li>本校已於體育班發展委員會議中提請專案討論。</li>
+                    <li>由體發會正式授權體育組成立「體育班自我評鑑小組」。</li>
+                    <li>納入行政、師資、訓練、課業輔導、運動防護 5 大面向評鑑指標。</li>
+                    <li>每學年度定期召開期初目標自評與期末改善檢討會議。</li>
+                  </ul>
+                </div>
+                <div class="slide-card-box">
+                  <h4>📋 管考與成效追蹤</h4>
+                  <ul style="margin-left: 1.25rem;">
+                    <li>自我評鑑結果定期陳報校長核閱，並公告於校內。</li>
+                    <li>檢討問題列入下學年度體發會優先改善追蹤事項。</li>
+                    <li>建立體育班評鑑專卷，落實無紙化數位建檔備查。</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="slide-footer-bar">
+              <span>體發會授權自評機制，健全法規遵循度</span>
+              <span>第 6 / 15 頁</span>
+            </div>
+          </div>
+
+          <!-- Slide 7: 設班現況改善：教練聘書與管理 -->
+          <div class="slide-page" data-slide="7">
+            <div class="slide-top-tag">
+              <span class="slide-header-title">改善對策：教練聘約完備與管理制度</span>
+              <span class="slide-category-badge">設班現況 ｜ 07 / 15</span>
+            </div>
+            <div class="slide-body-content">
+              <div class="slide-card-box" style="background: var(--bg-card-subtle); margin-bottom: 1.25rem;">
+                <p><strong>【委員建議】：</strong>當年度有三位教練聘書未上傳系統。</p>
+              </div>
+              <div class="slide-grid-2">
+                <div class="slide-card-box">
+                  <h4>📑 縣聘巡迴教練 沈育輝 聘僱契約</h4>
+                  <p>南投縣政府聘任、南投國中為管考服務學校，訂有三方正式聘約：</p>
+                  <ul style="margin-left: 1.25rem; font-size: 0.9rem;">
+                    <li><strong>聘期：</strong>115年1月1日至115年12月31日。</li>
+                    <li><strong>待遇：</strong>每月指導 44 小時，鐘點費 757 元。</li>
+                    <li><strong>安全查核：</strong>115/1/2 查核無不適任情事，定期 2/1、9/1 覆查。</li>
+                    <li><strong>改善：</strong>契約全文及雙頁公文已全數上傳評鑑系統。</li>
+                  </ul>
+                </div>
+                <div class="slide-card-box">
+                  <h4>👥 校聘兼任教練制度健全</h4>
+                  <p>本校自行聘任之兼任羽球教練：</p>
+                  <ul style="margin-left: 1.25rem; font-size: 0.9rem;">
+                    <li>比照兼任教師形式聘用，過去僅依差勤核銷鐘點費。</li>
+                    <li>現已健全兼任聘約書函、勞健保加保明細與時數清冊。</li>
+                    <li>本次評鑑已全數補齊證明文件備查。</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="slide-footer-bar">
+              <span>落實教練合法契約、勞健保保障與不適任人員通報查核</span>
+              <span>第 7 / 15 頁</span>
+            </div>
+          </div>
+
+          <!-- Slide 8: 設班現況改善：運動安全防護計畫 -->
+          <div class="slide-page" data-slide="8">
+            <div class="slide-top-tag">
+              <span class="slide-header-title">改善對策：運動安全防護計畫正式核章實施</span>
+              <span class="slide-category-badge">設班現況 ｜ 08 / 15</span>
+            </div>
+            <div class="slide-body-content">
+              <div class="slide-card-box" style="background: var(--bg-card-subtle); margin-bottom: 1.25rem;">
+                <p><strong>【委員建議】：</strong>運動防護實施計畫沒蓋職章。</p>
+                <p><strong>【改善成果】：</strong>已重行簽辦，完成體育組長（謝明洲）、學務主任（董勳遠）、校長（劉松彥）三級正式職章核簽公告實施。</p>
+              </div>
+              <div class="slide-grid-3">
+                <div class="slide-card-box">
+                  <h4>🛡️ 安全組織分工</h4>
+                  <p>體育組長擬定教學安全計畫；總務處定期器材檢修登錄；健康中心調查特殊疾病學童列冊。</p>
+                </div>
+                <div class="slide-card-box">
+                  <h4>🚨 急救後送 SOP</h4>
+                  <p>步驟一：送健康中心緊急評估轉送醫院；<br>步驟二：立即通知家長；<br>步驟三：陳報主管校長。</p>
+                </div>
+                <div class="slide-card-box">
+                  <h4>📡 依法校安通報</h4>
+                  <p>依據教育部校園安全通報要點，重大意外事件視情況呈報上級並依限完成線上通報。</p>
+                </div>
+              </div>
+            </div>
+            <div class="slide-footer-bar">
+              <span>三級主管核章完竣，健全校園運動防護標準作業程序</span>
+              <span>第 8 / 15 頁</span>
+            </div>
+          </div>
+
+          <!-- Slide 9: 運作情形改善：經費統計與高自籌款 -->
+          <div class="slide-page" data-slide="9">
+            <div class="slide-top-tag">
+              <span class="slide-header-title">經費收支統計與高度自籌款展現</span>
+              <span class="slide-category-badge">運作情形 ｜ 09 / 15</span>
+            </div>
+            <div class="slide-body-content">
+              <div class="kpi-grid" style="margin-bottom: 1rem;">
+                <div class="kpi-box">
+                  <span class="kpi-label">總經費收支</span>
+                  <span class="kpi-value" style="font-size: 1.5rem;">1,487,000 元</span>
+                  <span class="kpi-sub">執行率 100% 結餘 0 元</span>
+                </div>
+                <div class="kpi-box">
+                  <span class="kpi-label">自籌經費總額</span>
+                  <span class="kpi-value" style="font-size: 1.5rem;">832,000 元</span>
+                  <span class="kpi-sub">自籌款比率 55.9%</span>
+                </div>
+                <div class="kpi-box">
+                  <span class="kpi-label">公部門補助款</span>
+                  <span class="kpi-value" style="font-size: 1.5rem;">655,000 元</span>
+                  <span class="kpi-sub">基訓站、運發基金、縣府</span>
+                </div>
+                <div class="kpi-box">
+                  <span class="kpi-label">會計審核核章</span>
+                  <span class="kpi-value" style="font-size: 1.3rem; color: #10b981;">會計主任核章</span>
+                  <span class="kpi-sub">組長、主任、校長核簽</span>
+                </div>
+              </div>
+              <div class="slide-grid-2">
+                <div class="slide-card-box">
+                  <h4>🏛️ 公部門補助款（65.5萬）</h4>
+                  <p>田徑基訓站21萬、桌球基訓站13萬、學校參賽旅運8萬、運發基金羽球10萬、設備需求風扇阻力划船機13.5萬。</p>
+                </div>
+                <div class="slide-card-box">
+                  <h4>🤝 社會自籌款項（83.2萬）</h4>
+                  <p>民意代表設備款28萬、香里公司服裝4萬、傑人會2萬、陳維偉等人2.4萬、桌球家長後援會15萬、羽球家長後援會31.8萬。</p>
+                </div>
+              </div>
+            </div>
+            <div class="slide-footer-bar">
+              <span>自籌比率達 55.9%，展現家長與地方社會對體育班之強大信賴</span>
+              <span>第 9 / 15 頁</span>
+            </div>
+          </div>
+
+          <!-- Slide 10: 運作情形改善：課程架構及節數 -->
+          <div class="slide-page" data-slide="10">
+            <div class="slide-top-tag">
+              <span class="slide-header-title">課程架構與每週節數規劃（112-114學年度）</span>
+              <span class="slide-category-badge">運作情形 ｜ 10 / 15</span>
+            </div>
+            <div class="slide-body-content">
+              <div class="slide-grid-3">
+                <div class="slide-card-box">
+                  <h4>📖 部定領域學習課程</h4>
+                  <p><strong>每週 26～27 節</strong><br>涵蓋國文、英文、數學、社會、自然、藝術、綜合、科技與健康體育，基礎學科零落後。</p>
+                </div>
+                <div class="slide-card-box">
+                  <h4>🏃 體育專業專項術科</h4>
+                  <p><strong>每週 5～6 節</strong><br>桌球、羽球、田徑專項訓練，由專任運動教練親授，強化專業競技戰術與身體素養。</p>
+                </div>
+                <div class="slide-card-box">
+                  <h4>🌟 校訂彈性與進路輔導</h4>
+                  <p><strong>每週 3 節</strong><br>南投采風、光陰地圖、人生啟程、資訊社團、進路輔導，發展在地特色與多元生涯探索。</p>
+                </div>
+              </div>
+              <div style="background: var(--bg-card-subtle); padding: 1.25rem; border-radius: 12px; margin-top: 1.5rem; text-align: center;">
+                <strong>各年級每週學習總節數嚴格維持 35 節：</strong> 112、113、114 學年度課程計畫皆依規送府核定實施，完整落實新課綱精神。
+              </div>
+            </div>
+            <div class="slide-footer-bar">
+              <span>教育部十二年國教合規課綱，兼顧學業素養與專項培訓</span>
+              <span>第 10 / 15 頁</span>
+            </div>
+          </div>
+
+          <!-- Slide 11: 運作情形改善：學生參賽公假統計 -->
+          <div class="slide-page" data-slide="11">
+            <div class="slide-top-tag">
+              <span class="slide-header-title">學生參賽公假統計與出賽管理</span>
+              <span class="slide-category-badge">運作情形 ｜ 11 / 15</span>
+            </div>
+            <div class="slide-body-content">
+              <div class="kpi-grid">
+                <div class="kpi-box">
+                  <span class="kpi-label">桌球隊公假統計</span>
+                  <span class="kpi-value">9 / 9 人</span>
+                  <span class="kpi-sub">公假比率 100% ｜ 出賽 3-13 天</span>
+                </div>
+                <div class="kpi-box">
+                  <span class="kpi-label">羽球隊公假統計</span>
+                  <span class="kpi-value">16 / 16 人</span>
+                  <span class="kpi-sub">公假比率 100% ｜ 出賽 5-16 天</span>
+                </div>
+                <div class="kpi-box">
+                  <span class="kpi-label">田徑隊公假統計</span>
+                  <span class="kpi-value">12 / 12 人</span>
+                  <span class="kpi-sub">公假比率 100% ｜ 出賽 5-6 天</span>
+                </div>
+                <div class="kpi-box">
+                  <span class="kpi-label">全校出賽核准率</span>
+                  <span class="kpi-value" style="color: #10b981;">100%</span>
+                  <span class="kpi-sub">37 位選手全數報准核簽</span>
+                </div>
+              </div>
+              <div class="slide-card-box">
+                <h4>📌 參賽公假管理原則：出賽留痕・賽後補救</h4>
+                <p>所有代表隊出賽公假均由體育組預先審核簽准，出賽名冊及公假統計表均經體育組長、學務主任與校長核章存查；出賽所遺課程均依規定安排補課及課業輔導。</p>
+              </div>
+            </div>
+            <div class="slide-footer-bar">
+              <span>參賽出賽 100% 合法核給公假，落實課業維護機制</span>
+              <span>第 11 / 15 頁</span>
+            </div>
+          </div>
+
+          <!-- Slide 12: 運作情形改善：課業與生活升學輔導 -->
+          <div class="slide-page" data-slide="12">
+            <div class="slide-top-tag">
+              <span class="slide-header-title">課業輔導標註與生活升學分冊輔導</span>
+              <span class="slide-category-badge">輔導落實 ｜ 12 / 15</span>
+            </div>
+            <div class="slide-body-content">
+              <div class="slide-grid-2">
+                <div class="slide-card-box">
+                  <h4>📚 課業輔導紀錄全面精確化</h4>
+                  <ul style="margin-left: 1.25rem;">
+                    <li><strong>改善前：</strong>僅拍照存證，未標註學科與教師姓名。</li>
+                    <li><strong>改善後：</strong>所有補救教學及課業輔導紀錄照片，均明確註明「授課科目（國、英、數）」、「授課教師姓名」、「上課時間」與簽到表。</li>
+                    <li>賽後定期實施各科進度追蹤，維護基本學力。</li>
+                  </ul>
+                </div>
+                <div class="slide-card-box">
+                  <h4>🧭 生活與升學輔導專冊分流管理</h4>
+                  <ul style="margin-left: 1.25rem;">
+                    <li><strong>生活輔導專冊：</strong>彙整各班導師平時訪談、生活常規叮嚀、榮譽制度與品格自我檢核表。</li>
+                    <li><strong>升學輔導專冊：</strong>建立體三選手運動績優甄審甄試、特色招生體育班及免試入學意向卡，提供一對一志願諮詢。</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="slide-footer-bar">
+              <span>課業輔導標註透明化，生活常規與升學進路分案列管</span>
+              <span>第 12 / 15 頁</span>
+            </div>
+          </div>
+
+          <!-- Slide 13: 訓練績效改善：學生基本資料建檔 -->
+          <div class="slide-page" data-slide="13">
+            <div class="slide-top-tag">
+              <span class="slide-header-title">訓練績效：羽球選手基本資料全面補建檔</span>
+              <span class="slide-category-badge">訓練績效 ｜ 13 / 15</span>
+            </div>
+            <div class="slide-body-content">
+              <div class="slide-card-box" style="background: var(--bg-card-subtle); margin-bottom: 1.25rem;">
+                <p><strong>【委員建議】：</strong>學生基本資料建檔有待改善，羽球在 8、9 年級缺件甚多。</p>
+              </div>
+              <div class="slide-grid-2">
+                <div class="slide-card-box">
+                  <h4>📋 專任運動教練主責補齊</h4>
+                  <p>過去由於自行聘任兼任教練在校時數較少，本次評鑑由專任運動教練 羅貫中 全面接手，補齊 8、9 年級選手名冊及個人資料卡。</p>
+                </div>
+                <div class="slide-card-box">
+                  <h4>📁 個人學習防護歷程專卷</h4>
+                  <ul style="margin-left: 1.25rem; font-size: 0.95rem;">
+                    <li>基本身分學籍與家長聯繫卡。</li>
+                    <li>運動體能檢測與專項成績紀錄。</li>
+                    <li>重大賽事參賽歷程與得獎佐證。</li>
+                    <li>運動傷害病史與防護復健紀錄。</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="slide-footer-bar">
+              <span>羽球隊 8、9 年級選手基本資料 100% 補建檔存冊</span>
+              <span>第 13 / 15 頁</span>
+            </div>
+          </div>
+
+          <!-- Slide 14: 訓練績效改善：專項體能檢測常態化 -->
+          <div class="slide-page" data-slide="14">
+            <div class="slide-top-tag">
+              <span class="slide-header-title">訓練績效：專項體能檢測機制常態化建立</span>
+              <span class="slide-category-badge">訓練績效 ｜ 14 / 15</span>
+            </div>
+            <div class="slide-body-content">
+              <div class="slide-card-box" style="background: var(--bg-card-subtle); margin-bottom: 1.25rem;">
+                <p><strong>【委員建議】：</strong>羽球、田徑之運動體能紀錄缺專項體能。</p>
+              </div>
+              <div class="slide-grid-3">
+                <div class="slide-card-box">
+                  <h4>🏸 羽球專項體能</h4>
+                  <p>• 米字六點步伐測驗<br>• 垂直摸高爆發力<br>• 5公尺折返敏捷跑</p>
+                </div>
+                <div class="slide-card-box">
+                  <h4>🏃 田徑專項體能</h4>
+                  <p>• 30公尺起跑加速度<br>• 立定三級跳遠<br>• 300公尺速度耐力</p>
+                </div>
+                <div class="slide-card-box">
+                  <h4>🏓 桌球專項體能</h4>
+                  <p>• 側向滑步反應測驗<br>• 核心耐力棒式檢測<br>• 視覺反應折返敏捷</p>
+                </div>
+              </div>
+              <div class="slide-card-box" style="margin-top: 1.25rem;">
+                <h4>📊 前後測常態化管考：</h4>
+                <p>每學期期初實施「專項體能前測」、賽前及期末實施「後測」，數據完整登錄於學生訓練日誌，作為調整週期訓練課表之科學依據。</p>
+              </div>
+            </div>
+            <div class="slide-footer-bar">
+              <span>導入專項科學化體能檢測與定期前後測追蹤</span>
+              <span>第 14 / 15 頁</span>
+            </div>
+          </div>
+
+          <!-- Slide 15: 總結願景與懇請指教 -->
+          <div class="slide-page" data-slide="15">
+            <div class="slide-top-tag">
+              <span class="slide-header-title">總結願景・永續發展・懇請指教</span>
+              <span class="slide-category-badge">總結結語 ｜ 15 / 15</span>
+            </div>
+            <div class="slide-body-content" style="text-align: center; padding: 2rem 1rem;">
+              <h2 style="font-size: 2.2rem; font-weight: 900; color: var(--primary); margin-bottom: 1.25rem;">
+                為南投培育頂尖體育人才・為孩子鋪展寬廣人生道路
+              </h2>
+              <div class="slide-grid-3" style="text-align: left; margin-bottom: 2rem;">
+                <div class="slide-card-box">
+                  <h4>🌟 制度永續</h4>
+                  <p>持續精進體育班自我評鑑與行政支援，打造透明公開、合規嚴謹的體育教育典範。</p>
+                </div>
+                <div class="slide-card-box">
+                  <h4>🛡️ 安全守護</h4>
+                  <p>落實運動防護計畫與急救機制，以零傷害、重防護為最高指導原則，讓家長放心。</p>
+                </div>
+                <div class="slide-card-box">
+                  <h4>🎓 全人發展</h4>
+                  <p>堅持術科與學科並重，陶冶運動員道德精神，引導學生自信升學、發光發熱。</p>
+                </div>
+              </div>
+              <div style="background: var(--bg-card-subtle); display: inline-block; padding: 1.25rem 3rem; border-radius: 14px; border: 1px solid var(--border-color);">
+                <div style="font-size: 1.4rem; font-weight: 800; color: #dc2626; margin-bottom: 0.35rem;">感謝 楊國煌教授、宋茂松校長、邱東貴教授 與 各級長官</div>
+                <div style="font-size: 1.1rem; font-weight: 700; color: var(--text-main);">敬請惠予指教 ｜ 南投縣立南投國民中學 體育班團隊 敬上</div>
+              </div>
+            </div>
+            <div class="slide-footer-bar">
+              <span>南投國中體育班 115學年度評鑑簡報完竣</span>
+              <span>第 15 / 15 頁</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Slide Thumbnails Bar -->
+        <div class="slide-thumbnails-bar" id="slideThumbnailsBar">
+          <!-- 1 to 15 buttons generated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: 行政師資 -->
     <section class="content-panel" id="tab-team">
       <div class="card">
         <div class="card-header-row">
@@ -1318,7 +2098,7 @@
       </div>
     </section>
 
-    <!-- TAB 3: 評鑑建議改善成果 -->
+    <!-- TAB 4: 改善成果 -->
     <section class="content-panel" id="tab-improvements">
       <div class="card">
         <div class="card-header-row">
@@ -1328,7 +2108,6 @@
           </div>
         </div>
 
-        <!-- Filter for feedback items -->
         <div class="filter-bar">
           <div class="filter-pills-row" id="feedbackFilterRow">
             <button class="filter-pill active" data-filter="all">全部建議事項 (7)</button>
@@ -1373,7 +2152,7 @@
                 <li><strong>沈育輝教練：</strong>係南投縣政府縣聘巡迴運動教練，本校為管理考核學校，雙方訂有「南投縣政府115年聘任(一級)運動教練聘僱用契約」，明訂每月時數44小時及鐘點費757元。先前未及時上傳，本次已將正式三方簽訂契約全文及各頁公文完整上傳系統備查。</li>
                 <li><strong>另二位教練：</strong>為本校因應專項訓練需求自行聘任之兼任教練，比照公立學校兼任教師聘任模式無核發正式聘書，均依差勤與鐘點鐘點費造冊支給。日後將比照兼任教師核發聘任證明並備齊文件上傳。</li>
               </ol>
-              <div style="display: flex; gap: 0.6rem; align-items: center;">
+              <div style="display: flex; gap: 0.6rem; align-items: center; flex-wrap: wrap;">
                 <button class="btn btn-primary" onclick="openModal('img/contract_p1.jpg', '沈育輝教練聘僱契約書（頁面1）')">查看契約佐證 P.1</button>
                 <button class="btn btn-outline" onclick="openModal('img/contract_p2.jpg', '沈育輝教練聘僱契約書（頁面2 - 核章）')">查看契約核章 P.2</button>
               </div>
@@ -1468,7 +2247,7 @@
       </div>
     </section>
 
-    <!-- TAB 4: 經費收支與自籌 -->
+    <!-- TAB 5: 經費收支 -->
     <section class="content-panel" id="tab-finance">
       <div class="card">
         <div class="card-header-row">
@@ -1502,7 +2281,6 @@
           </div>
         </div>
 
-        <!-- Filter bar for finance -->
         <div class="filter-bar">
           <div class="filter-pills-row" id="financeFilterRow">
             <button class="filter-pill active" data-filter="all">全部經費項目 (12項)</button>
@@ -1529,7 +2307,6 @@
               </tr>
             </thead>
             <tbody>
-              <!-- Public -->
               <tr data-category="public">
                 <td style="text-align: center;"><span class="badge badge-primary">公部門</span></td>
                 <td style="text-align: center;">1</td>
@@ -1575,8 +2352,6 @@
                 <td style="text-align: right;">135,000</td>
                 <td>運動部</td>
               </tr>
-
-              <!-- Self-raised -->
               <tr data-category="self">
                 <td style="text-align: center;"><span class="badge badge-success">自籌款</span></td>
                 <td style="text-align: center;">1</td>
@@ -1654,7 +2429,7 @@
       </div>
     </section>
 
-    <!-- TAB 5: 課程架構與節數 -->
+    <!-- TAB 6: 課程節數 -->
     <section class="content-panel" id="tab-curriculum">
       <div class="card">
         <div class="card-header-row">
@@ -1681,7 +2456,6 @@
               </tr>
             </thead>
             <tbody>
-              <!-- 部定課程 -->
               <tr>
                 <td rowspan="8" style="background: var(--bg-card-subtle); font-weight: 700; text-align: center; vertical-align: middle;">部定課程<br><span style="font-size:0.8rem; font-weight: normal; color:var(--text-muted);">領域學習</span></td>
                 <td>語文領域（國語文 / 本土語 / 英語文）</td>
@@ -1740,7 +2514,6 @@
                 <td>健康促進、衛生安全與基礎運動</td>
               </tr>
 
-              <!-- 特殊類型班級課程 (專項) -->
               <tr style="background: rgba(37, 99, 235, 0.08);">
                 <td style="background: var(--bg-card-subtle); font-weight: 700; text-align: center; vertical-align: middle;">特殊類型班級</td>
                 <td><strong style="color: var(--primary);">體育專業（專項運動術科）</strong></td>
@@ -1757,7 +2530,6 @@
                 <td>十二年國教部定領域基準</td>
               </tr>
 
-              <!-- 校訂彈性學習課程 -->
               <tr>
                 <td rowspan="3" style="background: var(--bg-card-subtle); font-weight: 700; text-align: center; vertical-align: middle;">校訂課程<br><span style="font-size:0.8rem; font-weight: normal; color:var(--text-muted);">彈性學習</span></td>
                 <td>統整性主題 / 專題 / 議題探究課程</td>
@@ -1795,7 +2567,7 @@
       </div>
     </section>
 
-    <!-- TAB 6: 學生公假出賽查詢 -->
+    <!-- TAB 7: 公假查詢 -->
     <section class="content-panel" id="tab-leave">
       <div class="card">
         <div class="card-header-row">
@@ -1803,14 +2575,13 @@
             <h2 class="card-title">🏃 114學年度體育班學生出賽公假互動查詢系統</h2>
             <p class="card-subtitle">桌球、羽球、田徑三大運動代表隊，總計 37 名選手，請公假比率均達 100%</p>
           </div>
-          <div style="display: flex; gap: 0.5rem;">
+          <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
             <button class="btn btn-outline" onclick="openModal('img/tabletennis_1.jpg', '桌球公假統計表（正式核章）')">桌球公假表</button>
             <button class="btn btn-outline" onclick="openModal('img/badminton_1.jpg', '羽球公假統計表（正式核章）')">羽球公假表</button>
             <button class="btn btn-outline" onclick="openModal('img/track.jpg', '田徑公假統計表（正式核章）')">田徑公假表</button>
           </div>
         </div>
 
-        <!-- Filter bar -->
         <div class="filter-bar">
           <div class="filter-pills-row" id="sportFilterRow">
             <button class="filter-pill active" data-sport="all">全部運動項目 (37人)</button>
@@ -1824,7 +2595,6 @@
           </div>
         </div>
 
-        <!-- KPI summary -->
         <div class="kpi-grid" style="grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); margin-bottom: 1.25rem;">
           <div class="kpi-box">
             <span class="kpi-label">符合篩選人數</span>
@@ -1864,14 +2634,13 @@
               </tr>
             </thead>
             <tbody id="leaveTableBody">
-              <!-- Dynamically Populated by JavaScript -->
             </tbody>
           </table>
         </div>
       </div>
     </section>
 
-    <!-- TAB 7: 運動安全防護計畫 -->
+    <!-- TAB 8: 安全防護 -->
     <section class="content-panel" id="tab-safety">
       <div class="card">
         <div class="card-header-row">
@@ -1885,17 +2654,17 @@
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; margin-bottom: 1.5rem;">
           <div style="background: var(--bg-card-subtle); padding: 1.5rem; border-radius: 12px; border-left: 4px solid var(--primary);">
             <h3 style="margin-bottom: 0.75rem; font-size: 1.15rem;">壹、目的與依據</h3>
-            <p style="font-size: 0.92rem; line-height: 1.7; margin-bottom: 0.5rem;">
+            <p style="font-size: 0.95rem; line-height: 1.7; margin-bottom: 0.5rem;">
               <strong>一、目的：</strong>為防止學生從事校園運動時發生意外事件，加強學生上體育課安全，使用運動器材發揮安全教育功能，促進人人遵守並養成注意運動安全規則之習慣與態度。
             </p>
-            <p style="font-size: 0.92rem; line-height: 1.7;">
+            <p style="font-size: 0.95rem; line-height: 1.7;">
               <strong>二、依據：</strong>學校體育發展委員會會議決議辦理。
             </p>
           </div>
 
           <div style="background: var(--bg-card-subtle); padding: 1.5rem; border-radius: 12px; border-left: 4px solid #10b981;">
             <h3 style="margin-bottom: 0.75rem; font-size: 1.15rem;">貳、體育安全組織與職責分工</h3>
-            <ul style="font-size: 0.9rem; line-height: 1.8; margin-left: 1.25rem;">
+            <ul style="font-size: 0.95rem; line-height: 1.8; margin-left: 1.25rem;">
               <li><strong>體育組長（謝明洲）：</strong>負責擬定體育安全教學計劃，包括計劃宣導、教學資料蒐集與展覽。</li>
               <li><strong>總務處：</strong>設置運動與遊戲器材檢查登記簿並定期檢修，指派專人維護管理。</li>
               <li><strong>健康中心：</strong>協助辦理相關宣導活動及醫療協助，特殊疾病學童列冊管制。</li>
@@ -1910,22 +2679,22 @@
             <div style="background: var(--bg-card); padding: 1rem; border-radius: 8px; border: 1px solid var(--border-color);">
               <div style="font-size: 1.5rem; margin-bottom: 0.25rem;">🚑 步驟一</div>
               <div style="font-weight: 700; margin-bottom: 0.25rem;">即刻送健康中心</div>
-              <div style="font-size: 0.8rem; color: var(--text-muted);">任課教師與護理人員檢視，視情況轉送醫院急救。</div>
+              <div style="font-size: 0.85rem; color: var(--text-muted);">任課教師與護理人員檢視，視情況轉送醫院急救。</div>
             </div>
             <div style="background: var(--bg-card); padding: 1rem; border-radius: 8px; border: 1px solid var(--border-color);">
               <div style="font-size: 1.5rem; margin-bottom: 0.25rem;">📞 步驟二</div>
               <div style="font-weight: 700; margin-bottom: 0.25rem;">立即通知家長</div>
-              <div style="font-size: 0.8rem; color: var(--text-muted);">導師及體育組即刻電話聯繫家長說明處置情況。</div>
+              <div style="font-size: 0.85rem; color: var(--text-muted);">導師及體育組即刻電話聯繫家長說明處置情況。</div>
             </div>
             <div style="background: var(--bg-card); padding: 1rem; border-radius: 8px; border: 1px solid var(--border-color);">
               <div style="font-size: 1.5rem; margin-bottom: 0.25rem;">⚠️ 步驟三</div>
               <div style="font-weight: 700; margin-bottom: 0.25rem;">通報行政主管</div>
-              <div style="font-size: 0.8rem; color: var(--text-muted);">重大事件立即陳報體育組長、學務處及校長。</div>
+              <div style="font-size: 0.85rem; color: var(--text-muted);">重大事件立即陳報體育組長、學務處及校長。</div>
             </div>
             <div style="background: var(--bg-card); padding: 1rem; border-radius: 8px; border: 1px solid var(--border-color);">
               <div style="font-size: 1.5rem; margin-bottom: 0.25rem;">📡 步驟四</div>
               <div style="font-weight: 700; margin-bottom: 0.25rem;">教育部校安通報</div>
-              <div style="font-size: 0.8rem; color: var(--text-muted);">依校安作業規定規定時限內完成線上校安通報。</div>
+              <div style="font-size: 0.85rem; color: var(--text-muted);">依校安作業規定規定時限內完成線上校安通報。</div>
             </div>
           </div>
         </div>
@@ -1933,7 +2702,7 @@
         <div style="background: var(--bg-card-subtle); padding: 1.25rem; border-radius: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
           <div>
             <strong>肆、核章發布實施：</strong> 本計畫簽請校長核准後公布實施，修正時亦同。
-            <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.25rem;">
+            <div style="font-size: 0.9rem; color: var(--text-muted); margin-top: 0.25rem;">
               核章主管：體育組長 謝明洲 ｜ 學務主任 董勳遠 ｜ 校長 劉松彥
             </div>
           </div>
@@ -1942,7 +2711,7 @@
       </div>
     </section>
 
-    <!-- TAB 8: 教練聘僱契約 -->
+    <!-- TAB 9: 教練聘約 -->
     <section class="content-panel" id="tab-contract">
       <div class="card">
         <div class="card-header-row">
@@ -1950,7 +2719,7 @@
             <h2 class="card-title">📑 南投縣政府115年聘任(一級)運動教練聘僱用契約</h2>
             <p class="card-subtitle">巡迴運動教練 沈育輝 聘僱契約書全文重現 ｜ 健全聘任制度與合法查核</p>
           </div>
-          <div style="display: flex; gap: 0.5rem;">
+          <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
             <button class="btn btn-primary" onclick="openModal('img/contract_p1.jpg', '沈育輝教練契約書（第一頁）')">檢視契約第1頁</button>
             <button class="btn btn-outline" onclick="openModal('img/contract_p2.jpg', '沈育輝教練契約書（第二頁核章）')">檢視契約第2頁</button>
           </div>
@@ -2030,7 +2799,7 @@
       </div>
     </section>
 
-    <!-- TAB 9: 訓練績效與輔導 -->
+    <!-- TAB 10: 績效輔導 -->
     <section class="content-panel" id="tab-training">
       <div class="card">
         <div class="card-header-row">
@@ -2044,7 +2813,7 @@
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem;">
           <div style="background: var(--bg-card-subtle); padding: 1.5rem; border-radius: 12px; border-left: 4px solid var(--primary);">
             <h3 style="font-size: 1.15rem; margin-bottom: 0.75rem;">1. 學生基本資料全方位補建檔</h3>
-            <p style="font-size: 0.92rem; line-height: 1.7; color: var(--text-main);">
+            <p style="font-size: 0.95rem; line-height: 1.7; color: var(--text-main);">
               • <strong>羽球隊全面補件：</strong> 針對評鑑委員指出羽球 8、9 年級缺件問題，專任運動教練已全面接管並補齊 16 位選手的「學生基本學籍資料表」、「歷年體能測驗卡」、「參賽暨獲獎歷程紀錄」與「運動傷害受傷防護卡」。<br>
               • <strong>數位化列管：</strong> 各單項建檔完成後，由體育組指派專人每學期末進行審核存檔。
             </p>
@@ -2052,17 +2821,17 @@
 
           <div style="background: var(--bg-card-subtle); padding: 1.5rem; border-radius: 12px; border-left: 4px solid #10b981;">
             <h3 style="font-size: 1.15rem; margin-bottom: 0.75rem;">2. 建立專項體能定期檢測常態化</h3>
-            <p style="font-size: 0.92rem; line-height: 1.7; color: var(--text-main);">
+            <p style="font-size: 0.95rem; line-height: 1.7; color: var(--text-main);">
               • <strong>桌球隊：</strong> 側向步法折返、反應敏捷測試、核心耐力。<br>
               • <strong>羽球隊：</strong> 米字六點步伐速度測驗、垂直起跳爆發力、敏捷折返跑。<br>
-              • <strong>田徑隊：</strong> 30公尺起跑加速度、立定三級跳、無氧無氧耐力測試。<br>
+              • <strong>田徑隊：</strong> 30公尺起跑加速度、立定三級跳、無氧耐力測試。<br>
               • 每學期初實施前測，賽前及期末實施後測，作為客觀評估個別訓練成效之指標。
             </p>
           </div>
 
           <div style="background: var(--bg-card-subtle); padding: 1.5rem; border-radius: 12px; border-left: 4px solid #f59e0b;">
             <h3 style="font-size: 1.15rem; margin-bottom: 0.75rem;">3. 課業補救輔導與生活紀錄分類專冊</h3>
-            <p style="font-size: 0.92rem; line-height: 1.7; color: var(--text-main);">
+            <p style="font-size: 0.95rem; line-height: 1.7; color: var(--text-main);">
               • <strong>課業輔導精確記錄：</strong> 所有賽後補課及平時課輔照片，均依委員建議加註「輔導學科科目（如數學、國文、英文）」、「授課教師姓名」、「上課日期與地點」及簽到名冊。<br>
               • <strong>生活與升學分冊整理：</strong> 導師日常用心之訪談與聯絡簿紀錄，正式彙整成「學生日常生活輔導專冊」與「生涯升學進路輔導專冊」，便於評鑑訪視核對查閱。
             </p>
@@ -2071,7 +2840,7 @@
       </div>
     </section>
 
-    <!-- TAB 10: 報告與檔案下載 -->
+    <!-- TAB 11: 檔案下載 -->
     <section class="content-panel" id="tab-downloads">
       <div class="card">
         <div class="card-header-row">
@@ -2085,11 +2854,11 @@
         <div style="background: var(--bg-card-subtle); padding: 1.5rem; border-radius: 14px; margin-bottom: 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
           <div>
             <h3 style="font-size: 1.25rem; font-weight: 700; color: var(--text-main);">📄 南投國中體育班評鑑成果彙整報告.docx</h3>
-            <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 0.25rem;">
+            <p style="font-size: 0.95rem; color: var(--text-muted); margin-top: 0.25rem;">
               完整辨識 PDF 與圖片文字，收錄完整章節、收支統計表、公假統計表、防護計畫與契約書全文，已排版排定頁碼並內嵌高解析佐證原件。
             </p>
           </div>
-          <a href="南投國中體育班評鑑成果彙整報告.docx" download class="btn btn-primary" style="padding: 0.75rem 1.4rem; font-size: 1rem;">
+          <a href="南投國中體育班評鑑成果彙整報告.docx" download class="btn btn-primary" style="padding: 0.75rem 1.4rem; font-size: 1.05rem;">
             💾 下載 Word 報告書 (.docx)
           </a>
         </div>
@@ -2347,57 +3116,40 @@
       }
     });
 
-    // Font Size Switcher
+    // Font Size Switcher (中、大、特大) - Dynamically scales root font-size
     const fontButtons = document.querySelectorAll('#fontSelector .pill-btn');
+    function applyFontSize(sizeClass) {
+      document.documentElement.classList.remove('font-medium', 'font-large', 'font-xlarge');
+      document.documentElement.classList.add(sizeClass);
+      localStorage.setItem('pe_font_size', sizeClass);
+      fontButtons.forEach(b => {
+        if (b.dataset.size === sizeClass) b.classList.add('active');
+        else b.classList.remove('active');
+      });
+    }
+
     fontButtons.forEach(btn => {
       btn.addEventListener('click', () => {
-        fontButtons.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        const sizeClass = btn.dataset.size;
-        document.documentElement.classList.remove('font-medium', 'font-large', 'font-xlarge');
-        document.documentElement.classList.add(sizeClass);
-        localStorage.setItem('pe_font_size', sizeClass);
+        applyFontSize(btn.dataset.size);
       });
     });
 
-    // Theme Switcher
+    // Theme Switcher (淺、深、藍、綠)
     const themeButtons = document.querySelectorAll('#themeSelector .pill-btn');
+    function applyTheme(themeClass) {
+      document.documentElement.classList.remove('theme-light', 'theme-dark', 'theme-blue', 'theme-green');
+      document.documentElement.classList.add(themeClass);
+      localStorage.setItem('pe_theme', themeClass);
+      themeButtons.forEach(b => {
+        if (b.dataset.theme === themeClass) b.classList.add('active');
+        else b.classList.remove('active');
+      });
+    }
+
     themeButtons.forEach(btn => {
       btn.addEventListener('click', () => {
-        themeButtons.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        const themeClass = btn.dataset.theme;
-        document.documentElement.classList.remove('theme-light', 'theme-dark', 'theme-blue', 'theme-green');
-        document.documentElement.classList.add(themeClass);
-        localStorage.setItem('pe_theme', themeClass);
+        applyTheme(btn.dataset.theme);
       });
-    });
-
-    // Load Saved Preferences
-    window.addEventListener('DOMContentLoaded', () => {
-      // Font size
-      const savedFont = localStorage.getItem('pe_font_size') || 'font-medium';
-      document.documentElement.classList.remove('font-medium', 'font-large', 'font-xlarge');
-      document.documentElement.classList.add(savedFont);
-      fontButtons.forEach(b => {
-        if (b.dataset.size === savedFont) b.classList.add('active');
-        else b.classList.remove('active');
-      });
-
-      // Theme
-      const savedTheme = localStorage.getItem('pe_theme') || 'theme-light';
-      document.documentElement.classList.remove('theme-light', 'theme-dark', 'theme-blue', 'theme-green');
-      document.documentElement.classList.add(savedTheme);
-      themeButtons.forEach(b => {
-        if (b.dataset.theme === savedTheme) b.classList.add('active');
-        else b.classList.remove('active');
-      });
-
-      // Check Password status
-      checkAuth();
-
-      // Render athletes leave table
-      renderLeaveTable();
     });
 
     // Tab Navigation Switcher
@@ -2422,6 +3174,84 @@
       tab.addEventListener('click', () => {
         switchTab(tab.dataset.tab);
       });
+    });
+
+    // ==========================================
+    // PRESENTATION SLIDES VIEWER LOGIC (15 Slides)
+    // ==========================================
+    const TOTAL_SLIDES = 15;
+    let currentSlide = 1;
+
+    function renderSlideThumbnails() {
+      const container = document.getElementById('slideThumbnailsBar');
+      container.innerHTML = "";
+      for (let i = 1; i <= TOTAL_SLIDES; i++) {
+        const btn = document.createElement('button');
+        btn.className = `thumb-btn ${i === currentSlide ? 'active' : ''}`;
+        btn.innerHTML = `<span>P.${i}</span>`;
+        btn.title = `切換至第 ${i} 頁`;
+        btn.onclick = () => goToSlide(i);
+        container.appendChild(btn);
+      }
+    }
+
+    function goToSlide(slideNum) {
+      if (slideNum < 1) slideNum = 1;
+      if (slideNum > TOTAL_SLIDES) slideNum = TOTAL_SLIDES;
+      currentSlide = slideNum;
+
+      const slides = document.querySelectorAll('.slide-page');
+      slides.forEach(s => {
+        if (Number(s.dataset.slide) === currentSlide) {
+          s.classList.add('active');
+        } else {
+          s.classList.remove('active');
+        }
+      });
+
+      document.getElementById('slideIndicator').innerText = `投影片 ${currentSlide} / ${TOTAL_SLIDES}`;
+      
+      const thumbBtns = document.querySelectorAll('.thumb-btn');
+      thumbBtns.forEach((b, idx) => {
+        if (idx + 1 === currentSlide) b.classList.add('active');
+        else b.classList.remove('active');
+      });
+
+      // Update button states
+      document.getElementById('prevSlideBtn').disabled = (currentSlide === 1);
+      document.getElementById('nextSlideBtn').disabled = (currentSlide === TOTAL_SLIDES);
+    }
+
+    function changeSlide(direction) {
+      goToSlide(currentSlide + direction);
+    }
+
+    function toggleFullscreenSlide() {
+      const vp = document.getElementById('slideViewport');
+      vp.classList.toggle('fullscreen-mode');
+      const btn = document.getElementById('fullscreenSlideBtn');
+      if (vp.classList.contains('fullscreen-mode')) {
+        btn.innerText = "✕ 結束全螢幕";
+      } else {
+        btn.innerText = "⛶ 全螢幕";
+      }
+    }
+
+    // Keyboard navigation for presentation
+    document.addEventListener('keydown', (e) => {
+      const presTab = document.getElementById('tab-presentation');
+      if (presTab && presTab.classList.contains('active')) {
+        if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
+          changeSlide(1);
+        } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+          changeSlide(-1);
+        } else if (e.key === 'Escape') {
+          const vp = document.getElementById('slideViewport');
+          if (vp.classList.contains('fullscreen-mode')) {
+            toggleFullscreenSlide();
+          }
+        }
+      }
     });
 
     // Accordion Toggle
@@ -2549,10 +3379,8 @@
         return matchSport && matchSearch;
       });
 
-      // Sorting
       filtered.sort((a, b) => sortAsc ? (a.days - b.days) : (b.days - a.days));
 
-      // Calculate KPIs
       const count = filtered.length;
       const totalDays = filtered.reduce((sum, item) => sum + item.days, 0);
       const avgDays = count > 0 ? (totalDays / count).toFixed(1) : "0.0";
@@ -2561,7 +3389,6 @@
       document.getElementById('kpiFilteredDays').innerText = `${totalDays} 天`;
       document.getElementById('kpiFilteredAvg').innerText = `${avgDays} 天`;
 
-      // Render rows
       tbody.innerHTML = "";
       if (filtered.length === 0) {
         tbody.innerHTML = `<tr><td colspan="7" style="text-align: center; padding: 2rem; color: var(--text-muted);">查無符合條件的選手出賽紀錄</td></tr>`;
@@ -2578,8 +3405,8 @@
           <td style="text-align: center; font-weight: 600;">${index + 1}</td>
           <td><strong>${item.name}</strong></td>
           <td style="text-align: center;"><span class="badge ${badgeClass}">${item.sport}</span></td>
-          <td style="font-size: 0.88rem; line-height: 1.5;">${item.games}</td>
-          <td style="font-size: 0.85rem; color: var(--text-muted);">${item.span}</td>
+          <td style="font-size: 0.9rem; line-height: 1.5;">${item.games}</td>
+          <td style="font-size: 0.88rem; color: var(--text-muted);">${item.span}</td>
           <td style="text-align: right; font-weight: 800; font-size: 1.05rem; color: var(--primary);">${item.days} 天</td>
           <td>
             <div style="background: var(--bg-card-subtle); border-radius: 9999px; height: 8px; width: 100%; overflow: hidden;">
@@ -2635,6 +3462,27 @@
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') closeModal();
+    });
+
+    // Window Loaded Initializations
+    window.addEventListener('DOMContentLoaded', () => {
+      // 1. Font Size
+      const savedFont = localStorage.getItem('pe_font_size') || 'font-medium';
+      applyFontSize(savedFont);
+
+      // 2. Theme
+      const savedTheme = localStorage.getItem('pe_theme') || 'theme-light';
+      applyTheme(savedTheme);
+
+      // 3. Password Auth Check
+      checkAuth();
+
+      // 4. Leave Table
+      renderLeaveTable();
+
+      // 5. Slides System
+      renderSlideThumbnails();
+      goToSlide(1);
     });
   </script>
 </body>
