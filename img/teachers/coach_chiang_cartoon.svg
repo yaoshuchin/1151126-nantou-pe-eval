@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgChiang" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#0369a1"/>
+    </linearGradient>
+  </defs>
+  <!-- Background Circle -->
+  <circle cx="100" cy="100" r="95" fill="url(#bgChiang)" stroke="#0ea5e9" stroke-width="4"/>
+  <!-- Energetic Starbursts in background -->
+  <polygon points="40,30 44,38 52,40 46,46 47,54 40,50 33,54 34,46 28,40 36,38" fill="#fef08a" opacity="0.8"/>
+  <polygon points="160,40 163,46 170,48 165,53 166,60 160,56 154,60 155,53 150,48 157,46" fill="#fef08a" opacity="0.8"/>
+  <!-- Cartoon Body / Athletic Polo -->
+  <path d="M 50 190 C 50 150 70 140 100 140 C 130 140 150 150 150 190 Z" fill="#0284c7"/>
+  <!-- Polo White Collar -->
+  <polygon points="100,165 78,140 122,140" fill="#ffffff"/>
+  <polygon points="100,165 92,140 108,140" fill="#e2e8f0"/>
+  <!-- Neck -->
+  <rect x="90" y="125" width="20" height="20" fill="#fed7aa" rx="4"/>
+  <!-- Cartoon Face -->
+  <circle cx="100" cy="95" r="42" fill="#fed7aa"/>
+  <!-- Hair (Youthful wavy energetic brown hair) -->
+  <path d="M 58 85 C 55 50 80 40 100 40 C 125 40 145 50 142 85 C 135 60 122 50 100 50 C 78 50 65 60 58 85 Z" fill="#78350f"/>
+  <path d="M 68 55 Q 85 45 100 55 Q 115 45 132 55" fill="none" stroke="#92400e" stroke-width="4" stroke-linecap="round"/>
+  <!-- Headband / Sweatband -->
+  <path d="M 58 75 Q 100 68 142 75 L 142 82 Q 100 75 58 82 Z" fill="#10b981"/>
+  <!-- Ears -->
+  <circle cx="58" cy="95" r="8" fill="#fed7aa"/>
+  <circle cx="142" cy="95" r="8" fill="#fed7aa"/>
+  <!-- Big Friendly Anime/Cartoon Eyes -->
+  <ellipse cx="85" cy="95" rx="5" ry="6" fill="#1e293b"/>
+  <circle cx="86" cy="92" r="2" fill="#ffffff"/>
+  <ellipse cx="115" cy="95" rx="5" ry="6" fill="#1e293b"/>
+  <circle cx="116" cy="92" r="2" fill="#ffffff"/>
+  <!-- Cheerful Eyebrows -->
+  <path d="M 78 86 Q 86 82 94 86" fill="none" stroke="#78350f" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 106 86 Q 114 82 122 86" fill="none" stroke="#78350f" stroke-width="3" stroke-linecap="round"/>
+  <!-- Wide Happy Smile -->
+  <path d="M 86 112 Q 100 126 114 112 Z" fill="#e11d48"/>
+  <path d="M 90 112 Q 100 116 110 112" fill="#ffffff"/>
+  <!-- Rosy Cheeks -->
+  <circle cx="75" cy="106" r="6" fill="#f43f5e" opacity="0.4"/>
+  <circle cx="125" cy="106" r="6" fill="#f43f5e" opacity="0.4"/>
+</svg>

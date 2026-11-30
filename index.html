@@ -1003,25 +1003,83 @@
     /* Team Member Card */
     .team-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1.25rem;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.35rem;
     }
 
     .team-card {
       background: var(--bg-card);
       border: 1px solid var(--border-color);
-      border-radius: 14px;
-      padding: 1.35rem;
+      border-radius: 16px;
+      padding: 1.25rem;
       display: flex;
-      gap: 1rem;
-      align-items: center;
+      gap: 1.15rem;
+      align-items: flex-start;
       transition: all 0.2s;
+      box-shadow: var(--shadow-sm);
     }
 
     .team-card:hover {
       border-color: var(--primary);
       transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .team-photo-wrap {
+      width: 90px;
+      height: 110px;
+      border-radius: 12px;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 2px solid var(--border-color);
+      background: var(--bg-card-subtle);
       box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .team-photo-wrap:hover {
+      border-color: var(--primary);
+    }
+
+    .team-photo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      transition: transform 0.25s ease;
+    }
+
+    .team-photo-img.cartoon {
+      object-fit: contain;
+      padding: 4px;
+      background: var(--bg-card-subtle);
+    }
+
+    .team-photo-wrap:hover .team-photo-img {
+      transform: scale(1.08);
+    }
+
+    .photo-zoom-hint {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(0, 0, 0, 0.65);
+      color: #ffffff;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-align: center;
+      padding: 2px 0;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .team-photo-wrap:hover .photo-zoom-hint {
+      opacity: 1;
     }
 
     .team-avatar {
@@ -1513,19 +1571,37 @@
               <div class="slide-grid-2">
                 <div class="slide-card-box">
                   <h4>🏛️ 行政主管支援體系</h4>
-                  <ul style="margin-left: 1.25rem;">
-                    <li><strong>校長 劉松彥：</strong>綜理校務，積極爭取民代經費、家長會後援與運動部資源，建立友善體育環境。</li>
-                    <li><strong>學務主任 董勳遠：</strong>統籌學務處資源，掌理生活常規考核、安全防護通報與品格實踐。</li>
-                    <li><strong>體育組長 謝明洲：</strong>主責體育班專案營運、經費核銷、出賽登記、安全計畫核簽與評鑑列管。</li>
-                  </ul>
+                  <div style="display: flex; flex-direction: column; gap: 0.75rem; margin-top: 0.5rem;">
+                    <div style="display: flex; gap: 0.75rem; align-items: center;">
+                      <img src="img/teachers/principal_liu.jpg" alt="劉松彥校長" style="width: 46px; height: 56px; border-radius: 6px; object-fit: cover; border: 1px solid var(--border-color); flex-shrink: 0;">
+                      <div style="font-size: 0.92rem;"><strong>校長 劉松彥：</strong>綜理校務，積極爭取民意代表設備經費、家長會後援與運動部資源。</div>
+                    </div>
+                    <div style="display: flex; gap: 0.75rem; align-items: center;">
+                      <img src="img/teachers/director_dong.jpg" alt="董勳遠主任" style="width: 46px; height: 56px; border-radius: 6px; object-fit: cover; border: 1px solid var(--border-color); flex-shrink: 0;">
+                      <div style="font-size: 0.92rem;"><strong>學務主任 董勳遠：</strong>統籌學務處資源，掌理生活常規考核、安全防護通報與品格實踐。</div>
+                    </div>
+                    <div style="display: flex; gap: 0.75rem; align-items: center;">
+                      <img src="img/teachers/section_chief_hsieh.jpg" alt="謝明洲組長" style="width: 46px; height: 56px; border-radius: 6px; object-fit: cover; border: 1px solid var(--border-color); flex-shrink: 0;">
+                      <div style="font-size: 0.92rem;"><strong>體育組長 謝明洲：</strong>主責體育班專案營運、經費核銷、出賽登記、防護核簽與自評列管。</div>
+                    </div>
+                  </div>
                 </div>
                 <div class="slide-card-box">
                   <h4>👨‍🏫 各年級專責導師群</h4>
-                  <ul style="margin-left: 1.25rem;">
-                    <li><strong>體一導師 邱小萍：</strong>七年級新生生活常規建立、學習習慣適應與個別輔導。</li>
-                    <li><strong>體二導師 許招玉：</strong>八年級身心成長陪伴、生活紀錄歸檔與課業補強平衡。</li>
-                    <li><strong>體三導師 李維嘉（兼田徑教練）：</strong>九年級升學進路輔導、生涯規劃與專項訓練整合。</li>
-                  </ul>
+                  <div style="display: flex; flex-direction: column; gap: 0.75rem; margin-top: 0.5rem;">
+                    <div style="display: flex; gap: 0.75rem; align-items: center;">
+                      <img src="img/teachers/teacher_chiu.jpg" alt="邱小萍導師" style="width: 46px; height: 56px; border-radius: 6px; object-fit: cover; border: 1px solid var(--border-color); flex-shrink: 0;">
+                      <div style="font-size: 0.92rem;"><strong>體一導師 邱小萍：</strong>七年級新生常規建立、學習作息適應與個別關懷輔導。</div>
+                    </div>
+                    <div style="display: flex; gap: 0.75rem; align-items: center;">
+                      <img src="img/teachers/teacher_hsu.jpg" alt="許招玉導師" style="width: 46px; height: 56px; border-radius: 6px; object-fit: cover; border: 1px solid var(--border-color); flex-shrink: 0;">
+                      <div style="font-size: 0.92rem;"><strong>體二導師 許招玉：</strong>八年級常規經營、生活紀錄歸檔與課業補強訓練平衡。</div>
+                    </div>
+                    <div style="display: flex; gap: 0.75rem; align-items: center;">
+                      <img src="img/teachers/teacher_lee.jpg" alt="李維嘉導師" style="width: 46px; height: 56px; border-radius: 6px; object-fit: cover; border: 1px solid var(--border-color); flex-shrink: 0;">
+                      <div style="font-size: 0.92rem;"><strong>體三導師 李維嘉（兼田徑教練）：</strong>九年級升學進路輔導、生涯諮詢與田徑培訓。</div>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -1543,25 +1619,43 @@
             </div>
             <div class="slide-body-content">
               <div class="slide-grid-3">
-                <div class="slide-card-box">
-                  <h4>🏓 陳柏宏 教練</h4>
-                  <span class="badge badge-primary">桌球專任運動教練</span>
-                  <p style="margin-top: 0.5rem;">主責桌球隊專項術科教學、參賽指導、全中運及國手選拔賽培訓計畫擬定。</p>
+                <div class="slide-card-box" style="display: flex; gap: 0.75rem; align-items: flex-start;">
+                  <img src="img/teachers/coach_chen_po_hung.jpg" alt="陳柏宏教練" style="width: 54px; height: 68px; border-radius: 8px; object-fit: cover; border: 1px solid var(--border-color); flex-shrink: 0;">
+                  <div>
+                    <h4 style="font-size: 1.05rem; margin-bottom: 0.2rem;">陳柏宏 教練</h4>
+                    <span class="badge badge-primary">桌球專任運動教練</span>
+                    <p style="margin-top: 0.35rem; font-size: 0.85rem; line-height: 1.5;">專項術科教學、參賽指導、全中運及國手選拔賽培訓計畫擬定。</p>
+                  </div>
                 </div>
-                <div class="slide-card-box">
-                  <h4>🏸 羅貫中 教練</h4>
-                  <span class="badge badge-success">羽球專任運動教練</span>
-                  <p style="margin-top: 0.5rem;">主責羽球隊技術深耕、專項體能監控、選手完整歷程建檔與戰術指導。</p>
+
+                <div class="slide-card-box" style="display: flex; gap: 0.75rem; align-items: flex-start;">
+                  <img src="img/teachers/coach_luo_cartoon.svg" alt="羅貫中教練（卡通形象）" style="width: 54px; height: 68px; border-radius: 8px; object-fit: contain; background: var(--bg-card); border: 1px solid var(--border-color); flex-shrink: 0;">
+                  <div>
+                    <h4 style="font-size: 1.05rem; margin-bottom: 0.2rem;">羅貫中 教練</h4>
+                    <span class="badge badge-success">羽球專任教練 (卡通)</span>
+                    <p style="margin-top: 0.35rem; font-size: 0.85rem; line-height: 1.5;">主責技術深耕、體能監控、8/9年級選手檔案補齊存冊與戰術分析。</p>
+                  </div>
                 </div>
-                <div class="slide-card-box">
-                  <h4>🏸 陳建志 / 江秉樺</h4>
-                  <span class="badge badge-primary">羽球專業教練</span>
-                  <p style="margin-top: 0.5rem;">協助雙打輪轉戰術、專項分組深耕、模擬實戰對抗與賽會場邊調度。</p>
+
+                <div class="slide-card-box" style="display: flex; gap: 0.75rem; align-items: flex-start;">
+                  <div style="display: flex; flex-direction: column; gap: 4px; flex-shrink: 0;">
+                    <img src="img/teachers/coach_chen_cartoon.svg" alt="陳建志教練" style="width: 40px; height: 40px; border-radius: 6px; object-fit: contain; background: var(--bg-card); border: 1px solid var(--border-color);">
+                    <img src="img/teachers/coach_chiang_cartoon.svg" alt="江秉樺教練" style="width: 40px; height: 40px; border-radius: 6px; object-fit: contain; background: var(--bg-card); border: 1px solid var(--border-color);">
+                  </div>
+                  <div>
+                    <h4 style="font-size: 1.05rem; margin-bottom: 0.2rem;">陳建志 / 江秉樺</h4>
+                    <span class="badge badge-primary">羽球教練 (卡通)</span>
+                    <p style="margin-top: 0.35rem; font-size: 0.85rem; line-height: 1.5;">協同雙打輪轉戰術、專項分組深耕、模擬實戰對抗與賽會場邊調度。</p>
+                  </div>
                 </div>
               </div>
-              <div class="slide-card-box" style="margin-top: 1.25rem;">
-                <h4>🏹 沈育輝 教練 ｜ 南投縣政府聘任（一級）巡迴運動教練</h4>
-                <p>由縣府派任、本校管考管理，訂有正式三方聘僱契約，每月指導 44 小時（鐘點費 757 元），經不適任查詢合格，全力支援基層專項訓練。</p>
+
+              <div class="slide-card-box" style="margin-top: 1.25rem; display: flex; gap: 1rem; align-items: center;">
+                <img src="img/teachers/coach_shen_cartoon.svg" alt="沈育輝教練（卡通形象）" style="width: 58px; height: 68px; border-radius: 8px; object-fit: contain; background: var(--bg-card); border: 1px solid var(--border-color); flex-shrink: 0;">
+                <div>
+                  <h4 style="font-size: 1.1rem; margin-bottom: 0.25rem;">沈育輝 教練 ｜ 南投縣政府聘任（一級）巡迴運動教練 <small style="font-size:0.8rem; color:var(--text-muted);">(卡通形象)</small></h4>
+                  <p style="font-size: 0.9rem; line-height: 1.6;">由南投縣政府派任、本校為管考管理學校，訂有正式三方聘僱契約，每月指導 44 小時（鐘點費 757 元），經不適任查詢合格，全力支援基層專項訓練。</p>
+                </div>
               </div>
             </div>
             <div class="slide-footer-bar">
@@ -1985,56 +2079,74 @@
 
         <div class="team-grid">
           <div class="team-card">
-            <div class="team-avatar">校</div>
+            <div class="team-photo-wrap" onclick="openModal('img/teachers/principal_liu.jpg', '校長 劉松彥')">
+              <img src="img/teachers/principal_liu.jpg" alt="劉松彥校長" class="team-photo-img">
+              <span class="photo-zoom-hint">🔍 點擊放大</span>
+            </div>
             <div class="team-info">
               <h4>劉松彥</h4>
               <span class="role-badge">校長</span>
-              <p>綜理全校校務，全力提供體育班訓練資源與行政政策支持。</p>
+              <p>綜理全校校務，全力提供體育班訓練資源、爭取民意代表設備款與行政政策支持。</p>
             </div>
           </div>
 
           <div class="team-card">
-            <div class="team-avatar">主</div>
+            <div class="team-photo-wrap" onclick="openModal('img/teachers/director_dong.jpg', '學務主任 董勳遠')">
+              <img src="img/teachers/director_dong.jpg" alt="董勳遠主任" class="team-photo-img">
+              <span class="photo-zoom-hint">🔍 點擊放大</span>
+            </div>
             <div class="team-info">
               <h4>董勳遠</h4>
               <span class="role-badge">學務主任</span>
-              <p>掌管學務處業務，督導體育班學生日常生活常規、安全與品德陶冶。</p>
+              <p>掌管學務處業務，督導體育班學生日常生活常規、校園運動安全防護與品德陶冶。</p>
             </div>
           </div>
 
           <div class="team-card">
-            <div class="team-avatar">組</div>
+            <div class="team-photo-wrap" onclick="openModal('img/teachers/section_chief_hsieh.jpg', '體育組長 謝明洲')">
+              <img src="img/teachers/section_chief_hsieh.jpg" alt="謝明洲組長" class="team-photo-img">
+              <span class="photo-zoom-hint">🔍 點擊放大</span>
+            </div>
             <div class="team-info">
               <h4>謝明洲</h4>
               <span class="role-badge">體育組長</span>
-              <p>專責體育班專案規劃、經費核銷、出賽登記、安全防護與評鑑列管。</p>
+              <p>專責體育班專案規劃、經費核銷、出賽登記、防護計畫核簽與校內自我評鑑列管。</p>
             </div>
           </div>
 
           <div class="team-card">
-            <div class="team-avatar">導</div>
+            <div class="team-photo-wrap" onclick="openModal('img/teachers/teacher_chiu.jpg', '體一導師 邱小萍')">
+              <img src="img/teachers/teacher_chiu.jpg" alt="邱小萍導師" class="team-photo-img">
+              <span class="photo-zoom-hint">🔍 點擊放大</span>
+            </div>
             <div class="team-info">
               <h4>邱小萍</h4>
               <span class="role-badge">體一導師（七年級）</span>
-              <p>帶領七年級新生適應國中作息，扎根學習習慣與品格規矩培育。</p>
+              <p>帶領七年級新生適應國中作息，扎根生活常規、學習習慣養成與個別化關懷輔導。</p>
             </div>
           </div>
 
           <div class="team-card">
-            <div class="team-avatar">導</div>
+            <div class="team-photo-wrap" onclick="openModal('img/teachers/teacher_hsu.jpg', '體二導師 許招玉')">
+              <img src="img/teachers/teacher_hsu.jpg" alt="許招玉導師" class="team-photo-img">
+              <span class="photo-zoom-hint">🔍 點擊放大</span>
+            </div>
             <div class="team-info">
               <h4>許招玉</h4>
               <span class="role-badge">體二導師（八年級）</span>
-              <p>深耕八年級常規經營與生活輔導，兼顧課業輔導與專項訓練平衡。</p>
+              <p>深耕八年級常規經營與生活輔導，落實課業補救教學與專項訓練生活平衡兼顧。</p>
             </div>
           </div>
 
           <div class="team-card">
-            <div class="team-avatar">導</div>
+            <div class="team-photo-wrap" onclick="openModal('img/teachers/teacher_lee.jpg', '體三導師 李維嘉（兼田徑教練）')">
+              <img src="img/teachers/teacher_lee.jpg" alt="李維嘉導師" class="team-photo-img">
+              <span class="photo-zoom-hint">🔍 點擊放大</span>
+            </div>
             <div class="team-info">
               <h4>李維嘉</h4>
               <span class="role-badge">體三導師（九年級）兼田徑教練</span>
-              <p>負責九年級體育班導師，協助畢業升學輔導與田徑專項訓練。</p>
+              <p>負責九年級體育班導師，協助生涯升學進路輔導、志願選填諮詢與田徑專項訓練。</p>
             </div>
           </div>
         </div>
@@ -2044,52 +2156,67 @@
         <div class="card-header-row">
           <div>
             <h2 class="card-title">🏸 專業運動教練群</h2>
-            <p class="card-subtitle">國家級專任教練與專業教練團隊，落實分級專項深度培育</p>
+            <p class="card-subtitle">國家級專任教練與專業教練團隊，落實分級專項深度培育（未附照片者採用專屬卡通人物意象）</p>
           </div>
           <span class="badge badge-success">專業指導團隊</span>
         </div>
 
         <div class="team-grid">
           <div class="team-card">
-            <div class="team-avatar">桌</div>
+            <div class="team-photo-wrap" onclick="openModal('img/teachers/coach_chen_po_hung.jpg', '桌球專任運動教練 陳柏宏')">
+              <img src="img/teachers/coach_chen_po_hung.jpg" alt="陳柏宏教練" class="team-photo-img">
+              <span class="photo-zoom-hint">🔍 點擊放大</span>
+            </div>
             <div class="team-info">
               <h4>陳柏宏</h4>
               <span class="role-badge">桌球專任運動教練</span>
-              <p>負責桌球隊專項術科教學、參賽指導、國手選拔培訓與訓練計畫擬定。</p>
+              <p>負責桌球隊專項術科教學、戰術分析、參賽指導、全中運及青少年國手選拔培訓計畫。</p>
             </div>
           </div>
 
           <div class="team-card">
-            <div class="team-avatar">羽</div>
+            <div class="team-photo-wrap" onclick="openModal('img/teachers/coach_luo_cartoon.svg', '羽球專任運動教練 羅貫中（卡通形象）')">
+              <img src="img/teachers/coach_luo_cartoon.svg" alt="羅貫中教練（卡通形象）" class="team-photo-img cartoon">
+              <span class="photo-zoom-hint">🏸 卡通形象</span>
+            </div>
             <div class="team-info">
-              <h4>羅貫中</h4>
+              <h4>羅貫中 <small style="font-size:0.75rem; color:var(--text-muted); font-weight:normal;">(卡通代表)</small></h4>
               <span class="role-badge">羽球專任運動教練</span>
-              <p>主責羽球隊專項術科訓練、選手體能監控、基本資料建檔與戰術分析。</p>
+              <p>主責羽球隊專項術科訓練、選手體能監控、8/9年級選手檔案補齊存冊與戰術分析。</p>
             </div>
           </div>
 
           <div class="team-card">
-            <div class="team-avatar">羽</div>
+            <div class="team-photo-wrap" onclick="openModal('img/teachers/coach_chen_cartoon.svg', '羽球教練 陳建志（卡通形象）')">
+              <img src="img/teachers/coach_chen_cartoon.svg" alt="陳建志教練（卡通形象）" class="team-photo-img cartoon">
+              <span class="photo-zoom-hint">🏸 卡通形象</span>
+            </div>
             <div class="team-info">
-              <h4>陳建志</h4>
+              <h4>陳建志 <small style="font-size:0.75rem; color:var(--text-muted); font-weight:normal;">(卡通代表)</small></h4>
               <span class="role-badge">羽球教練</span>
-              <p>協助羽球隊專項分組訓練、雙打輪轉戰術與國內大型賽會場邊指導。</p>
+              <p>協助羽球隊專項分組訓練、雙打輪轉戰術與國內大型賽會場邊調度與實戰演練。</p>
             </div>
           </div>
 
           <div class="team-card">
-            <div class="team-avatar">羽</div>
+            <div class="team-photo-wrap" onclick="openModal('img/teachers/coach_chiang_cartoon.svg', '羽球教練 江秉樺（卡通形象）')">
+              <img src="img/teachers/coach_chiang_cartoon.svg" alt="江秉樺教練（卡通形象）" class="team-photo-img cartoon">
+              <span class="photo-zoom-hint">🏸 卡通形象</span>
+            </div>
             <div class="team-info">
-              <h4>江秉樺</h4>
+              <h4>江秉樺 <small style="font-size:0.75rem; color:var(--text-muted); font-weight:normal;">(卡通代表)</small></h4>
               <span class="role-badge">羽球教練</span>
-              <p>協同羽球技術深耕、專項體能訓練與日常對抗演練實務。</p>
+              <p>協同羽球技術深耕、專項體能訓練、敏捷步伐強化與日常對抗實務訓練。</p>
             </div>
           </div>
 
           <div class="team-card">
-            <div class="team-avatar">巡</div>
+            <div class="team-photo-wrap" onclick="openModal('img/teachers/coach_shen_cartoon.svg', '縣聘巡迴運動教練 沈育輝（卡通形象）')">
+              <img src="img/teachers/coach_shen_cartoon.svg" alt="沈育輝教練（卡通形象）" class="team-photo-img cartoon">
+              <span class="photo-zoom-hint">🏹 卡通形象</span>
+            </div>
             <div class="team-info">
-              <h4>沈育輝</h4>
+              <h4>沈育輝 <small style="font-size:0.75rem; color:var(--text-muted); font-weight:normal;">(卡通代表)</small></h4>
               <span class="role-badge">縣聘巡迴運動教練（一級）</span>
               <p>南投縣政府聘任派遣，本校為管考服務學校，每月指導44小時，支援基層專項訓練。</p>
             </div>
