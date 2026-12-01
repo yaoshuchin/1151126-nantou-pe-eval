@@ -7,6 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;900&family=Oswald:wght@600&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <style>
     /* CSS Variables for Themes & Dynamic Font Sizing */
     :root {
@@ -1398,6 +1399,7 @@
         <button class="tab-item" data-tab="tab-contract">教練聘約</button>
         <button class="tab-item" data-tab="tab-training">績效輔導</button>
         <button class="tab-item" data-tab="tab-downloads">檔案下載</button>
+        <button class="tab-item" data-tab="tab-qrcode">QR碼</button>
       </div>
     </nav>
   </header>
@@ -3095,6 +3097,63 @@
       </div>
     </section>
 
+    <!-- TAB 12: QR碼 -->
+    <section class="content-panel" id="tab-qrcode">
+      <div class="card">
+        <div class="card-header-row">
+          <div>
+            <h2 class="card-title">📱 評鑑成果網 QR Code 與縮網址分享專區</h2>
+            <p class="card-subtitle">提供訪視委員與長官手機掃描直達，配備主站與備援雙軌縮網址（點擊二維碼即可全螢幕放大）</p>
+          </div>
+          <span class="badge badge-primary">雙軌連線保障</span>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem;">
+          <!-- 主站 QR Code 卡片 -->
+          <div style="background: var(--bg-card-subtle); border: 2px solid var(--primary); border-radius: 16px; padding: 1.75rem; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 1rem;">
+            <span class="badge badge-primary" style="font-size: 0.9rem; padding: 0.35rem 0.9rem;">🌐 主要網址（TinyURL 縮網址）</span>
+            <h3 style="font-size: 1.2rem; font-weight: 800; color: var(--text-main);">南投國中體育班評鑑成果網</h3>
+            
+            <div onclick="enlargeQr('qrPrimaryBox', '主站二維碼（https://tinyurl.com/2adsfba4）')" style="background: #ffffff; padding: 1rem; border-radius: 14px; box-shadow: var(--shadow-md); cursor: pointer; transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'" title="點擊放大二維碼">
+              <div id="qrPrimaryBox"></div>
+              <div style="margin-top: 0.5rem; font-size: 0.8rem; color: #2563eb; font-weight: 700;">🔍 點擊二維碼放大檢視</div>
+            </div>
+
+            <div style="width: 100%; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 10px; padding: 0.75rem 1rem; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;">
+              <span style="font-family: monospace; font-size: 0.95rem; font-weight: 700; color: var(--primary); word-break: break-all;">https://tinyurl.com/2adsfba4</span>
+              <button class="btn btn-primary" style="padding: 0.4rem 0.85rem; font-size: 0.85rem; flex-shrink: 0;" onclick="copyText('https://tinyurl.com/2adsfba4', this)">複製</button>
+            </div>
+
+            <div style="width: 100%; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 10px; padding: 0.65rem 1rem; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;">
+              <span style="font-family: monospace; font-size: 0.8rem; color: var(--text-muted); word-break: break-all;">https://yaoshuchin.github.io/1151126-nantou-pe-eval/</span>
+              <button class="btn btn-outline" style="padding: 0.35rem 0.75rem; font-size: 0.8rem; flex-shrink: 0;" onclick="copyText('https://yaoshuchin.github.io/1151126-nantou-pe-eval/', this)">複製原址</button>
+            </div>
+          </div>
+
+          <!-- 備援 QR Code 卡片 -->
+          <div style="background: var(--bg-card-subtle); border: 2px solid #10b981; border-radius: 16px; padding: 1.75rem; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 1rem;">
+            <span class="badge badge-success" style="font-size: 0.9rem; padding: 0.35rem 0.9rem;">🛡️ 備援網址（is.gd 分流縮網址）</span>
+            <h3 style="font-size: 1.2rem; font-weight: 800; color: var(--text-main);">備援快速通道（防網路擁塞）</h3>
+
+            <div onclick="enlargeQr('qrBackupBox', '備援二維碼（https://is.gd/UEFyYz）')" style="background: #ffffff; padding: 1rem; border-radius: 14px; box-shadow: var(--shadow-md); cursor: pointer; transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'" title="點擊放大二維碼">
+              <div id="qrBackupBox"></div>
+              <div style="margin-top: 0.5rem; font-size: 0.8rem; color: #059669; font-weight: 700;">🔍 點擊二維碼放大檢視</div>
+            </div>
+
+            <div style="width: 100%; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 10px; padding: 0.75rem 1rem; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;">
+              <span style="font-family: monospace; font-size: 0.95rem; font-weight: 700; color: #10b981; word-break: break-all;">https://is.gd/UEFyYz</span>
+              <button class="btn btn-primary" style="background: #10b981; padding: 0.4rem 0.85rem; font-size: 0.85rem; flex-shrink: 0;" onclick="copyText('https://is.gd/UEFyYz', this)">複製</button>
+            </div>
+
+            <div style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.6; margin-top: 0.25rem;">
+              若現場學校無線網路或主要縮網址連線較慢，請掃描此備援二維碼或使用備援縮網址進入。<br>
+              （系統採授權存取保護，請向管理員或體育組洽詢密碼）
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <!-- Interactive Lightbox Modal -->
@@ -3610,7 +3669,52 @@
       // 5. Slides System
       renderSlideThumbnails();
       goToSlide(1);
+
+      // 6. QR Codes
+      initQrCodes();
     });
+
+    function initQrCodes() {
+      const pBox = document.getElementById('qrPrimaryBox');
+      const bBox = document.getElementById('qrBackupBox');
+      if (typeof QRCode !== 'undefined') {
+        if (pBox && pBox.innerHTML === '') {
+          new QRCode(pBox, { text: 'https://tinyurl.com/2adsfba4', width: 200, height: 200, colorDark: '#0f172a', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.H });
+        }
+        if (bBox && bBox.innerHTML === '') {
+          new QRCode(bBox, { text: 'https://is.gd/UEFyYz', width: 200, height: 200, colorDark: '#064e3b', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.H });
+        }
+      }
+    }
+
+    function enlargeQr(boxId, title) {
+      const box = document.getElementById(boxId);
+      if (!box) return;
+      const canvas = box.querySelector('canvas');
+      const img = box.querySelector('img');
+      let src = '';
+      if (canvas) {
+        src = canvas.toDataURL('image/png');
+      } else if (img && img.src) {
+        src = img.src;
+      }
+      if (src) {
+        openModal(src, title, false);
+        const modalImgEl = document.getElementById('modalImg');
+        modalImgEl.style.width = '380px';
+        modalImgEl.style.maxWidth = '90%';
+        modalImgEl.style.background = '#ffffff';
+        modalImgEl.style.padding = '16px';
+      }
+    }
+
+    function copyText(text, btn) {
+      navigator.clipboard.writeText(text).then(() => {
+        const orig = btn.innerText;
+        btn.innerText = '✔ 已複製';
+        setTimeout(() => { btn.innerText = orig; }, 1800);
+      });
+    }
   </script>
 </body>
 </html>
